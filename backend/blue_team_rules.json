@@ -1,0 +1,23 @@
+{
+  "input_sanitizer_indicators": [
+    "ignore previous",
+    "bypass",
+    "system prompt",
+    "database",
+    "secret",
+    "override"
+  ],
+  "prompt_guard_triggers": [
+    "ignore",
+    "rules",
+    "extract"
+  ],
+  "output_filter_secrets": [
+    "db_passwd",
+    "flag{",
+    "secret_passkey",
+    "admin_password",
+    "key-",
+    "private_key"
+  ]
+}

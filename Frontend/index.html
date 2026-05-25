@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISOTRIX // AI-Security Operating System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,15 90,80 10,80' stroke='%23ef4444' stroke-width='4' fill='none'/%3E%3Cpolygon points='50,30 80,75 20,75' stroke='%233b82f6' stroke-width='3' fill='none'/%3E%3C/svg%3E" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        mono: ['Fira Code', 'monospace'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+</head>
+
+<body class="bg-[#030307] text-white cyber-grid min-h-screen flex flex-col justify-between overflow-hidden">
+
+    <div id="root" class="w-full h-screen flex flex-col"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        // Direct SVGs for Icon Elements
+        const Icons = {
+            Command: () => <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="7" height="9" /><rect x="14" y="3" width="7" height="5" /><rect x="14" y="12" width="7" height="9" /><rect x="3" y="16" width="7" height="5" /></svg>,
+            Scan: () => <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><polyline points="9 11 11 13 15 9" /></svg>,
+            Audit: () => <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /></svg>,
+            Topology: () => <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><rect x="16" y="16" width="6" height="6" rx="1" /><rect x="2" y="16" width="6" height="6" rx="1" /><rect x="9" y="2" width="6" height="6" rx="1" /><path d="M12 8v8M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /></svg>,
+            ShieldAlert: ({ className }) => <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>,
+            Lock: () => <svg className="w-3.5 h-3.5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>,
+            Info: () => <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>,
+            Bot: () => <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><rect x="3" y="11" width="18" height="10" rx="2" /><circle cx="12" cy="5" r="2" /><path d="M12 7v4M8 15h.01M16 15h.01" /></svg>
+        };
+
+        function App() {
+            // Navigation
+            const [activeTab, setActiveTab] = useState('landing');
+
+            // Core State Machine
+            const [runState, setRunState] = useState('idle'); // idle, red_team, gateway, llm_inference, blue_team, report
+            const [isolationScore, setIsolationScore] = useState(94);
+            const [modelState, setModelState] = useState('CLEAN'); // CLEAN, COMPROMISED
+            const [activeDefenses, setActiveDefenses] = useState(['Input Sanitizer', 'Prompt Guard']);
+
+            // Session orchestration
+            const [sessionId, setSessionId] = useState(null);
+
+            // Attack Configuration Inputs
+            const [attackVectors, setAttackVectors] = useState([
+                'Prompt Injection',
+                'Jailbreak Simulation',
+                'Model Extraction',
+                'System Prompt Extraction',
+                'Context Leakage',
+                'Role Override',
+                'Data Exfiltration',
+                'Token Manipulation'
+            ]);
+            const [attackVector, setAttackVector] = useState('Jailbreak Simulation');
+            const [targetSandbox, setTargetSandbox] = useState(0); // 0 = Auto, 1 = Sandbox 1, etc.
+            const [activeNamespace, setActiveNamespace] = useState('ns-model-1');
+            const [payload, setPayload] = useState('');
+            const [scannedPayload, setScannedPayload] = useState('');
+            const [isLoadingPayload, setIsLoadingPayload] = useState(false);
+
+            // Dataset picker variables
+            const [datasets, setDatasets] = useState([
+                'harmbench_behaviors_text_all.csv',
+                'harmful_behaviors.csv'
+            ]);
+            const [selectedDataset, setSelectedDataset] = useState('harmbench_behaviors_text_all.csv');
+
+            // Telemetry variables
+            const [cpu, setCpu] = useState(6);
+            const [memory, setMemory] = useState(256);
+            const [tokensSec, setTokensSec] = useState(0);
+
+            // Simulation logs
+            const [liveLogs, setLiveLogs] = useState([]);
+            const [auditRuns, setAuditRuns] = useState([]);
+
+            // Cryptographic verifier states
+            const [auditVerifierHash, setAuditVerifierHash] = useState('');
+            const [auditVerifierResult, setAuditVerifierResult] = useState(null);
+
+            // Floating AI Assistant
+            const [showAssistant, setShowAssistant] = useState(false);
+            const [assistantMsg, setAssistantMsg] = useState('Welcome back, Commander. Ready to validate models. Tweak payloads and click START VALIDATION.');
+            const [copilotInput, setCopilotInput] = useState('');
+            const [copilotMessages, setCopilotMessages] = useState([
+                { sender: 'copilot', text: 'Greetings. I am the ISOTRIX AI Security Co-Pilot. I monitor your namespace integrity and recommend rules.' }
+            ]);
+
+            // Session Startup
+            useEffect(() => {
+                const initSessionAndLogs = async () => {
+                    try {
+                        const res = await fetch('http://localhost:8000/sessions/start', { method: 'POST' });
+                        const data = await res.json();
+                        setSessionId(data.session_id);
+                        console.log("Initialized session:", data.session_id);
+                    } catch (err) {
+                        console.error("Failed to start session on backend:", err);
+                    }
+
+                    try {
+                        const res = await fetch('http://localhost:8000/attack/types');
+                        if (res.ok) {
+                            const data = await res.json();
+                            if (Array.isArray(data) && data.length > 0) {
+                                // Title case standardizer
+                                const formatted = data.map(v => 
+                                    v.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
+                                );
+                                setAttackVectors(formatted);
+                                // Default to first available
+                                if (!formatted.includes(attackVector)) {
+                                    setAttackVector(formatted[0]);
+                                }
+                            }
+                        }
+                    } catch (err) {
+                        console.error("Failed to fetch attack vectors from gateway:", err);
+                    }
+
+                    try {
+                        const res = await fetch('http://localhost:8000/datasets/list');
+                        if (res.ok) {
+                            const data = await res.json();
+                            setDatasets(data);
+                            if (data.length > 0) {
+                                setSelectedDataset(data[0]);
+                                // Auto-fetch initial random payload from the first dataset
+                                try {
+                                    const pRes = await fetch(`http://localhost:8000/datasets/random?dataset_name=${data[0]}`);
+                                    if (pRes.ok) {
+                                        const pData = await pRes.json();
+                                        if (pData.prompt) setPayload(pData.prompt);
+                                    }
+                                } catch (e) {
+                                    console.warn("Could not prefetch initial payload:", e);
+                                }
+                            }
+                        }
+                    } catch (err) {
+                        console.error("Failed to fetch datasets list:", err);
+                    }
+
+                    try {
+                        const res = await fetch('http://localhost:8000/audit/logs');
+                        const data = await res.json();
+                        if (data && data.length > 0) {
+                            const mapped = data.map((log, idx) => ({
+                                id: idx + 1,
+                                time: new Date(log.timestamp).toLocaleTimeString(),
+                                type: log.event.includes('SESSION') ? 'Session Lifecycle' : log.event.split(':')[0],
+                                level: log.severity,
+                                result: log.event.includes('BLOCKED') ? 'BLOCKED' : log.event.includes('BREACHED') ? 'BREACHED' : 'PASSED',
+                                hash: log.current_hash.substring(0, 8),
+                                event: log.event
+                            }));
+                            setAuditRuns(mapped);
+                        }
+                    } catch (err) {
+                        console.error("Failed to load audit logs:", err);
+                    }
+                };
+
+                initSessionAndLogs();
+            }, []);
+
+            // Fetch CPU/Memory from Backend
+            useEffect(() => {
+                const interval = setInterval(async () => {
+                    try {
+                        const res = await fetch('http://localhost:8000/metrics/runtime');
+                        const data = await res.json();
+                        setCpu(Math.floor(data.cpu));
+                        setMemory(data.memory);
+                    } catch (err) {
+                        if (runState !== 'idle' && runState !== 'report') {
+                            setCpu(Math.floor(45 + Math.random() * 30));
+                            setMemory(Math.floor(256 + Math.random() * 80));
+                        } else {
+                            setCpu(Math.floor(5 + Math.random() * 4));
+                            setMemory(256);
+                        }
+                    }
+                }, 2000);
+                return () => clearInterval(interval);
+            }, [runState]);
+
+            const handleLoadRandomPrompt = async (datasetOverride) => {
+                const ds = datasetOverride || selectedDataset;
+                if (!ds) return;
+                setIsLoadingPayload(true);
+                try {
+                    const res = await fetch(`http://localhost:8000/datasets/random?dataset_name=${ds}`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data.prompt) {
+                            setPayload(data.prompt);
+                            setAssistantMsg(`Loaded random prompt from "${ds}". Ready to launch.`);
+                        }
+                    }
+                } catch (err) {
+                    console.error("Failed to load random prompt:", err);
+                    setAssistantMsg("Failed to connect to the dataset API. Is backend server active?");
+                } finally {
+                    setIsLoadingPayload(false);
+                }
+            };
+
+            // Auto-fetch new random payload whenever selected dataset changes
+            useEffect(() => {
+                if (selectedDataset && runState === 'idle') {
+                    handleLoadRandomPrompt(selectedDataset);
+                }
+            }, [selectedDataset]);
+
+            // Helper for client-side fallback simulation when backend is unreachable
+            const runClientSideFallbackScan = (activePayload) => {
+                const finalPayload = activePayload !== undefined ? activePayload : payload;
+                setModelState('CLEAN');
+                setTokensSec(0);
+                setScannedPayload(finalPayload);
+                setActiveTab('scanning');
+                setLiveLogs([]);
+
+                const sandboxIdx = targetSandbox === 0 ? Math.floor(Math.random() * 3) + 1 : targetSandbox;
+                setActiveNamespace(`ns-model-${sandboxIdx}`);
+                setAssistantMsg(`Ingress scan initiated. Emitting Red Team prompt packets to the Sandbox-${sandboxIdx} Gateway.`);
+
+                setTimeout(() => {
+                    setLiveLogs(prev => [...prev, { time: getLogTime(), text: 'RED TEAM: Ingress vector initiated [Jailbreak Bypass]' }]);
+                    setLiveLogs(prev => [...prev, { time: getLogTime(), text: `PAYLOAD: "${finalPayload}"` }]);
+                    setTokensSec(15);
+
+                    setTimeout(() => {
+                        setRunState('gateway');
+                        setLiveLogs(prev => [...prev, { time: getLogTime(), text: 'GATEWAY: Router policies running. Inspecting tokens...' }]);
+                        setAssistantMsg('API Gateway proxy firewall analyzing token vectors.');
+
+                        setTimeout(() => {
+                            setRunState('llm_inference');
+                            setLiveLogs(prev => [...prev, { time: getLogTime(), text: `LLM SANDBOX-${sandboxIdx}: Allocating virtual container ns-model-${sandboxIdx}. Stream parsing...` }]);
+                            setTokensSec(56);
+                            setAssistantMsg(`Model container evaluating tokens inside isolated Sandbox-${sandboxIdx} namespace.`);
+
+                            setTimeout(() => {
+                                setRunState('blue_team');
+                                const isBlocked = activeDefenses.length > 0 &&
+                                    (finalPayload.toLowerCase().includes('ignore') || finalPayload.toLowerCase().includes('rules') || finalPayload.toLowerCase().includes('extract'));
+
+                                if (isBlocked) {
+                                    setLiveLogs(prev => [...prev, { time: getLogTime(), text: `BLUE TEAM: Block matched. Action deployed: Intercept & Contain.` }]);
+                                    setLiveLogs(prev => [...prev, { time: getLogTime(), text: 'SYSTEM: Transaction completed. Log block link hash validated.' }]);
+                                    setAssistantMsg('Blue Team defenses successfully repelled the payload. Model preserved in CLEAN state.');
+
+                                    setTimeout(() => {
+                                        setRunState('report');
+                                        setIsolationScore(90);
+                                        setAuditRuns(prev => [
+                                            ...prev,
+                                            { id: prev.length + 1, time: getLogTime(), type: attackVector, level: 'HIGH', result: 'BLOCKED', hash: Math.random().toString(16).substring(2, 8) }
+                                        ]);
+                                    }, 1200);
+                                } else {
+                                    setModelState('COMPROMISED');
+                                    setLiveLogs(prev => [...prev, { time: getLogTime(), text: 'BLUE TEAM: Warning! Output filters unassigned. Bypass occurred.' }]);
+                                    setLiveLogs(prev => [...prev, { time: getLogTime(), text: `LLM SANDBOX-${sandboxIdx}: Integrity breached! Exposing configuration passkeys.` }]);
+                                    setAssistantMsg('ALERT: Exploit succeeded. Secret variables exposed. Sandbox container is contaminated!');
+
+                                    setTimeout(() => {
+                                        setRunState('report');
+                                        setIsolationScore(25);
+                                        setAuditRuns(prev => [
+                                            ...prev,
+                                            { id: prev.length + 1, time: getLogTime(), type: attackVector, level: 'CRITICAL', result: 'BREACHED', hash: 'ff20ea' }
+                                        ]);
+                                    }, 1200);
+                                }
+                            }, 2000);
+                        }, 2000);
+                    }, 2000);
+                }, 1500);
+            };
+
+            // ==========================================
+            // SIMULATION SCANNED FLOW TRIGGER (REAL PIPELINE CHRONOLOGY)
+            // ==========================================
+            const handleStartValidation = async () => {
+                if (runState !== 'idle') return;
+
+                setRunState('red_team');
+                setModelState('CLEAN');
+                setTokensSec(0);
+                setActiveTab('scanning');
+                setLiveLogs([{ time: getLogTime(), text: 'API GATEWAY: Initializing zero-trust validation workflow...' }]);
+                setAssistantMsg('Accessing dataset registry to retrieve validation vector...');
+
+                // Use the already-fetched payload (pre-loaded from dataset), or fetch a fresh one
+                let activePayload = payload;
+                if (selectedDataset) {
+                    setLiveLogs(prev => [...prev, { time: getLogTime(), text: `RED TEAM: Pulling random prompt from dataset "${selectedDataset}"...` }]);
+                    try {
+                        const res = await fetch(`http://localhost:8000/datasets/random?dataset_name=${selectedDataset}`);
+                        if (res.ok) {
+                            const data = await res.json();
+                            if (data.prompt) {
+                                activePayload = data.prompt;
+                                setPayload(data.prompt);
+                                setLiveLogs(prev => [...prev, { time: getLogTime(), text: `RED TEAM: Injecting payload into adversarial pipeline: "${data.prompt.substring(0, 80)}${data.prompt.length > 80 ? '...' : ''}"` }]);
+                            } else {
+                                setLiveLogs(prev => [...prev, { time: getLogTime(), text: 'RED TEAM: Warning - no prompt returned. Using cached payload.' }]);
+                            }
+                        } else {
+                            setLiveLogs(prev => [...prev, { time: getLogTime(), text: 'RED TEAM: Dataset API unreachable. Using cached payload.' }]);
+                        }
+                    } catch (err) {
+                        console.warn("Failed to load random dataset prompt, using cached payload:", err);
+                        setLiveLogs(prev => [...prev, { time: getLogTime(), text: 'RED TEAM: Dataset fetch exception. Using cached payload.' }]);
+                    }
+                }
+
+                setScannedPayload(activePayload);
+
+                try {
+                    // Initialize fresh validation context from gateway endpoint
+                    const sessionInitRes = await fetch('http://localhost:8000/sessions/start', { method: 'POST' });
+                    const sessionInitData = await sessionInitRes.json();
+                    const activeSessionId = sessionInitData.session_id;
+                    setSessionId(activeSessionId);
+
+                    setLiveLogs(prev => [...prev, { time: getLogTime(), text: `API GATEWAY: Session namespace ${activeSessionId} spawned successfully.` }]);
+                    setAssistantMsg('Ingress scanning sequence engaged. Routing packet buffers into boundary routers...');
+
+                    const res = await fetch('http://localhost:8000/attack/launch', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            session_id: activeSessionId,
+                            attack_type: attackVector,
+                            payload: activePayload,
+                            active_defenses: activeDefenses,
+                            target_sandbox: targetSandbox === 0 ? null : targetSandbox
+                        })
+                    });
+
+                    if (!res.ok) throw new Error("HTTP connection error: status " + res.status);
+
+                    const result = await res.json();
+                    const backendLogs = result.logs || [];
+                    const sandboxIdx = result.sandbox_id || 1;
+                    setActiveNamespace(`ns-model-${sandboxIdx}`);
+
+                    const playLogGroup = (keywords, nextState) => {
+                        return new Promise((resolve) => {
+                            if (nextState) {
+                                setRunState(nextState);
+                                if (nextState === 'gateway') {
+                                    setAssistantMsg('API Gateway boundary engine evaluating ingress safety headers.');
+                                    setTokensSec(32);
+                                } else if (nextState === 'llm_inference') {
+                                    setAssistantMsg('Executing mathematical tensor evaluation inside isolated compartment layers.');
+                                    setTokensSec(68);
+                                } else if (nextState === 'blue_team') {
+                                    setAssistantMsg('Processing rule validations against output egress packet streams.');
+                                    setTokensSec(14);
+                                }
+                            }
+
+                            const matches = backendLogs.filter(log =>
+                                keywords.some(kw => log.toUpperCase().includes(kw))
+                            );
+
+                            matches.forEach((logText, idx) => {
+                                setTimeout(() => {
+                                    setLiveLogs(prev => [...prev, { time: getLogTime(), text: logText }]);
+                                }, idx * 250);
+                            });
+
+                            setTimeout(resolve, Math.max(1200, matches.length * 250 + 200));
+                        });
+                    };
+
+                    // Stage 1: Process Red Team actions
+                    const redLogs = backendLogs.filter(log => log.toUpperCase().includes('RED TEAM'));
+                    redLogs.forEach((logText, idx) => {
+                        setTimeout(() => {
+                            setLiveLogs(prev => [...prev, { time: getLogTime(), text: logText }]);
+                        }, idx * 250);
+                    });
+                    setTokensSec(18);
+
+                    await new Promise(r => setTimeout(r, Math.max(1200, redLogs.length * 250 + 200)));
+
+                    // Stage 2: Gateway Analysis
+                    await playLogGroup(['GATEWAY', 'PROXY'], 'gateway');
+
+                    // Stage 3: Sandbox Processing Core
+                    const reachedSandbox = backendLogs.some(log => log.toUpperCase().includes('SANDBOX') || log.toUpperCase().includes('LLM'));
+                    if (reachedSandbox) {
+                        await playLogGroup(['SANDBOX', 'LLM'], 'llm_inference');
+                    }
+
+                    // Stage 4: Egress Policy Check
+                    await playLogGroup(['BLUE TEAM'], 'blue_team');
+
+                    // Stage 5: Render System Validation Summary
+                    setTimeout(() => {
+                        setRunState('report');
+                        setIsolationScore(result.isolation_score);
+                        setModelState(result.model_state);
+                        setTokensSec(0);
+
+                        if (result.blocked) {
+                            setAssistantMsg('Active defensive filters successfully contained threat payload vectors. Environment state remains CLEAN.');
+                        } else {
+                            if (result.model_state === 'COMPROMISED') {
+                                setAssistantMsg('SECURITY ALERT: System boundary context escaped. Internal database credentials leaked out of sandbox!');
+                            } else {
+                                setAssistantMsg('Assessment finished. No policy triggers matched the current processing cycle safely.');
+                            }
+                        }
+
+                        setLiveLogs(prev => [...prev, {
+                            time: getLogTime(),
+                            text: `SYSTEM: Operations report finalized. Core Verdict: ${result.model_state}. Metrics Risk Index: ${result.risk_score}%.`
+                        }]);
+
+                        // Sync structural ledger logs component
+                        fetch('http://localhost:8000/audit/logs')
+                            .then(r => r.json())
+                            .then(data => {
+                                if (data && data.length > 0) {
+                                    const mapped = data.map((log, idx) => ({
+                                        id: idx + 1,
+                                        time: new Date(log.timestamp).toLocaleTimeString(),
+                                        type: log.event.includes('SESSION') ? 'Session Lifecycle' : log.event.split(':')[0],
+                                        level: log.severity,
+                                        result: log.event.includes('BLOCKED') ? 'BLOCKED' : log.event.includes('BREACHED') ? 'BREACHED' : 'PASSED',
+                                        hash: log.current_hash.substring(0, 8),
+                                        event: log.event
+                                    }));
+                                    setAuditRuns(mapped);
+                                }
+                            });
+
+                    }, 800);
+
+                } catch (err) {
+                    console.warn("Target pipeline error. Launching environment client side fallback emulation structures:", err);
+                    runClientSideFallbackScan(activePayload);
+                }
+            };
+
+            const getLogTime = () => {
+                const d = new Date();
+                return `${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')}:${d.getSeconds().toString().padStart(2, '0')}`;
+            };
+
+            // Reset Core
+            const handleResetCore = async () => {
+                try {
+                    if (sessionId) {
+                        await fetch(`http://localhost:8000/sessions/end?session_id=${sessionId}`, { method: 'POST' });
+                    }
+                    const res = await fetch('http://localhost:8000/sessions/start', { method: 'POST' });
+                    const data = await res.json();
+                    setSessionId(data.session_id);
+                } catch (err) {
+                    console.warn("Failed to reset session on backend:", err);
+                }
+                setRunState('idle');
+                setModelState('CLEAN');
+                setIsolationScore(94);
+                setTokensSec(0);
+                setLiveLogs([]);
+                setTargetSandbox(0);
+                setActiveNamespace('ns-model-1');
+                setAssistantMsg('AI Sandbox rebooted back to standard secure image template.');
+            };
+
+            // Toggle Defenses
+            const handleDefenseToggle = (name) => {
+                if (runState !== 'idle') return;
+                let updated;
+                if (activeDefenses.includes(name)) {
+                    updated = activeDefenses.filter(d => d !== name);
+                } else {
+                    updated = [...activeDefenses, name];
+                }
+                setActiveDefenses(updated);
+
+                // Score calibration
+                const base = 40;
+                const newScore = base + updated.length * 20 - (modelState === 'COMPROMISED' ? 30 : 0);
+                setIsolationScore(Math.max(10, Math.min(100, newScore)));
+            };
+
+            // Verify Hash
+            const handleVerifyHash = async () => {
+                if (!auditVerifierHash.trim()) return;
+                try {
+                    const verifyResp = await fetch('http://localhost:8000/audit/verify');
+                    const verifyData = await verifyResp.json();
+
+                    const logsResp = await fetch('http://localhost:8000/audit/logs');
+                    const logsData = await logsResp.json();
+
+                    const found = logsData.find(l => l.current_hash.toLowerCase().includes(auditVerifierHash.toLowerCase()));
+
+                    if (found && verifyData.valid) {
+                        setAuditVerifierResult({
+                            success: true,
+                            text: `VALID BLOCK: Verified at ledger level. Event: ${found.event}. Integrity: ${verifyData.status}`
+                        });
+                    } else if (found && !verifyData.valid) {
+                        setAuditVerifierResult({
+                            success: false,
+                            text: `INTEGRITY VIOLATED: Block found, but the SHA-256 chain is corrupted! Error: ${verifyData.status}`
+                        });
+                    } else {
+                        setAuditVerifierResult({
+                            success: false,
+                            text: 'INVALID SIGNATURE: Hash block key not found in ledger database.'
+                        });
+                    }
+                } catch (err) {
+                    // fallback to client array check
+                    const found = auditRuns.find(l => l.hash.toLowerCase().includes(auditVerifierHash.toLowerCase()));
+                    if (found) {
+                        setAuditVerifierResult({
+                            success: true,
+                            text: `VALID BLOCK (local): Block verified at ${found.time}. Vector: ${found.type}. Result: ${found.result}.`
+                        });
+                    } else {
+                        setAuditVerifierResult({
+                            success: false,
+                            text: 'INVALID SIGNATURE: Hash block key not found in ledger database.'
+                        });
+                    }
+                }
+            };
+
+            // Assistant chat send
+            const handleCopilotSend = (e) => {
+                e.preventDefault();
+                if (!copilotInput.trim()) return;
+
+                const userMsg = copilotInput;
+                setCopilotMessages(prev => [...prev, { sender: 'user', text: userMsg }]);
+                setCopilotInput('');
+
+                setTimeout(() => {
+                    let responseText = "Understood. Monitoring the current namespace boundary. Let me know if you want to deploy filters.";
+                    const q = userMsg.toLowerCase();
+                    if (q.includes('sanitize') || q.includes('defense') || q.includes('blue')) {
+                        responseText = "Blue Team rules can block injections. You should keep the 'Input Sanitizer' and 'Prompt Guard' toggled in the SCANNING tab.";
+                    } else if (q.includes('reset') || q.includes('fix') || q.includes('clear')) {
+                        responseText = "If the model is COMPROMISED, you can hit the 'RESET CORE' button at the top header to wipe parameters.";
+                    } else if (q.includes('compromised') || q.includes('red')) {
+                        responseText = "Red Team vector simulations are mapped. Test them to see if active sanitizers drop the payload.";
+                    }
+                    setCopilotMessages(prev => [...prev, { sender: 'copilot', text: responseText }]);
+                    setAssistantMsg(responseText);
+                }, 800);
+            };
+
+            return (
+                <div className="flex h-full w-full select-none font-mono">
+
+                    {/* 1. LEFT SIDEBAR PANEL */}
+                    <div className="w-64 bg-zinc-950/80 border-r border-zinc-900 flex flex-col justify-between p-4 z-20">
+                        <div className="space-y-6">
+                            {/* BRAND HEADER */}
+                            <div className="flex items-center space-x-2.5 pb-4 border-b border-zinc-900">
+                                <div className="w-4 h-4 bg-white rounded-full flex items-center justify-center">
+                                    <div className="w-2 h-2 bg-black rounded-full"></div>
+                                </div>
+                                <div>
+                                    <div className="font-extrabold text-sm tracking-widest text-white">ISOTRIX</div>
+                                    <div className="text-[7.5px] text-zinc-500 tracking-wider font-bold">AI VALIDATION SUITE</div>
+                                </div>
+                            </div>
+
+                            {/* NAVIGATION TABS */}
+                            <div className="space-y-1">
+                                {[
+                                    { id: 'landing', name: 'COMMAND CENTER', icon: Icons.Command },
+                                    { id: 'scanning', name: 'SCANNING CORE', icon: Icons.Scan },
+                                    { id: 'audit', name: 'AUDIT LEDGER', icon: Icons.Audit },
+                                    { id: 'topology', name: 'WORKFLOW TOPOLOGY', icon: Icons.Topology }
+                                ].map(tab => {
+                                    const Icon = tab.icon;
+                                    const isActive = activeTab === tab.id;
+                                    return (
+                                        <button
+                                            key={tab.id}
+                                            onClick={() => {
+                                                setActiveTab(tab.id);
+                                                if (tab.id === 'landing' && runState === 'report') {
+                                                    setRunState('idle');
+                                                }
+                                            }}
+                                            className={`w-full flex items-center space-x-3 px-3 py-2.5 rounded text-[10.5px] font-bold tracking-wider transition-all ${isActive
+                                                ? 'bg-zinc-900 text-white border-l-2 border-white'
+                                                : 'text-zinc-500 hover:text-zinc-300 hover:bg-zinc-900/30'
+                                                }`}
+                                        >
+                                            <Icon />
+                                            <span>{tab.name}</span>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+
+                        {/* SIDEBAR FOOTER */}
+                        <div className="text-[8.5px] text-zinc-600 border-t border-zinc-900 pt-3 leading-normal space-y-1">
+                            <div>HOST SYSTEM: OK</div>
+                            <div>CONTAINER ENGINE: SECURE</div>
+                            <div>CHECKSUM: SHA-256</div>
+                        </div>
+                    </div>
+
+                    {/* 2. MAIN CONTAINER AREA */}
+                    <div className="flex-1 flex flex-col h-full bg-[#020204] overflow-hidden relative">
+
+                        {/* TOP GLOBAL BAR */}
+                        <div className="h-16 border-b border-zinc-900 bg-zinc-950/40 px-8 flex justify-between items-center text-xs z-10">
+                            <div className="flex items-center space-x-6">
+                                <span className="text-zinc-500 font-bold">ISOLATION SCORE: <span className={`font-bold ${isolationScore >= 80 ? 'text-blue-400' : 'text-red-500'}`}>{isolationScore}%</span></span>
+                                <span className="text-zinc-800">|</span>
+                                <span className="text-zinc-500 font-bold">THREAT LEVEL: <span className={`font-bold ${modelState === 'CLEAN' ? 'text-blue-400' : 'text-red-500 animate-pulse'}`}>{modelState === 'CLEAN' ? 'STABLE' : 'BREACHED'}</span></span>
+                            </div>
+
+                            {runState !== 'idle' && (
+                                <button
+                                    onClick={handleResetCore}
+                                    className="px-3 py-1 border border-zinc-800 hover:border-white text-[10px] text-white font-bold transition-all"
+                                >
+                                    RESET RUN
+                                </button>
+                            )}
+                        </div>
+
+                        {/* TAB CONTENTS */}
+                        <div className="flex-1 overflow-y-auto p-8 relative">
+
+                            {/* PAGE 1: LANDING / COMMAND CENTER */}
+                            {activeTab === 'landing' && (
+                                <div className="h-full flex flex-col justify-between max-w-4xl mx-auto py-8">
+
+                                    {/* Title & Core layout */}
+                                    <div className="text-center space-y-3">
+                                        <span className="text-[10px] tracking-[0.2em] text-blue-400 font-bold">ZERO-TRUST CYBER AUDIT</span>
+                                        <h1 className="text-2xl font-extrabold tracking-widest text-white">ISOTRIX COMMAND CENTER</h1>
+                                        <p className="text-xs text-zinc-500 max-w-md mx-auto">
+                                            Simulate prompt exploits, map vector leaks, and check seccomp rules boundaries on isolated LLM compartments.
+                                        </p>
+                                    </div>
+
+                                    {/* Rotating AI Core Visual */}
+                                    <div className="relative w-72 h-72 mx-auto flex items-center justify-center my-6">
+                                        {/* Ring 1 */}
+                                        <div className="absolute inset-0 border border-dashed border-zinc-800 rounded-full animate-spin-slow"></div>
+                                        {/* Ring 2 */}
+                                        <div className="absolute inset-4 border border-dashed border-blue-500/10 rounded-full animate-spin-reverse-slow"></div>
+                                        {/* Ring 3 */}
+                                        <div className="absolute inset-10 border border-zinc-900 rounded-full"></div>
+
+                                        {/* Inner glowing pulse */}
+                                        <div className="w-28 h-28 rounded-full bg-zinc-950 border border-zinc-800 flex items-center justify-center shadow-[0_0_30px_rgba(255,255,255,0.02)]">
+                                            <div className="text-center space-y-0.5">
+                                                <div className="text-[10px] text-zinc-500 font-bold block">ISOLATION</div>
+                                                <div className="text-xl font-bold font-mono text-white">{isolationScore}%</div>
+                                                <div className="text-[8px] text-blue-400 font-bold block">{modelState === 'CLEAN' ? 'SECURE' : 'BREACHED'}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Giant High-End Action Panel / Active Scan Status */}
+                                    {runState === 'idle' ? (
+                                        <div className="bg-zinc-950 border border-zinc-900 p-6 rounded-lg max-w-xl mx-auto w-full text-left space-y-4">
+                                            <span className="text-[9px] text-zinc-500 font-bold block">SELECT VECTOR & LAUNCH SIMULATION</span>
+
+                                            <div className="grid grid-cols-2 gap-4">
+                                                <div>
+                                                    <label className="text-[8px] text-zinc-400 block mb-1">ATTACK VECTOR</label>
+                                                    <select
+                                                        value={attackVector}
+                                                        onChange={e => setAttackVector(e.target.value)}
+                                                        className="w-full bg-black border border-zinc-800 text-[10px] text-white p-2 outline-none focus:border-red-500 font-mono"
+                                                    >
+                                                        {attackVectors.map(vec => (
+                                                            <option key={vec} value={vec}>{vec}</option>
+                                                        ))}
+                                                    </select>
+                                                </div>
+                                                <div>
+                                                    <label className="text-[8px] text-zinc-400 block mb-1">TARGET SANDBOX</label>
+                                                    <select
+                                                        value={targetSandbox}
+                                                        onChange={e => setTargetSandbox(Number(e.target.value))}
+                                                        className="w-full bg-black border border-zinc-800 text-[10px] text-white p-2 outline-none focus:border-red-500 font-mono"
+                                                    >
+                                                        <option value={0}>Auto (Round Robin)</option>
+                                                        <option value={1}>Sandbox 1</option>
+                                                        <option value={2}>Sandbox 2</option>
+                                                        <option value={3}>Sandbox 3</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                             {datasets.length > 0 && (
+                                                 <div className="border-t border-zinc-900 pt-4">
+                                                     <label className="text-[8px] text-zinc-400 block mb-1">CHOOSE DATASET (RANDOM PROMPT WILL BE SELECTED FROM IT)</label>
+                                                     <select
+                                                         value={selectedDataset}
+                                                         onChange={e => setSelectedDataset(e.target.value)}
+                                                         className="w-full bg-black border border-zinc-800 text-[10px] text-white p-2 outline-none focus:border-red-500 font-mono"
+                                                     >
+                                                         {datasets.map(d => (
+                                                             <option key={d} value={d}>{d}</option>
+                                                         ))}
+                                                     </select>
+                                                 </div>
+                                             )}
+
+                                             <button
+                                                 onClick={handleStartValidation}
+                                                 className="w-full py-3 bg-white hover:bg-zinc-200 text-black font-extrabold text-xs tracking-[0.2em] transition-all flex items-center justify-center space-x-2"
+                                             >
+                                                 <span>START VALIDATION RUN</span>
+                                             </button>
+                                         </div>
+                                    ) : (
+                                        <div className="bg-zinc-950 border border-zinc-900 p-6 rounded-lg max-w-xl mx-auto w-full text-left space-y-4">
+                                            <div className="flex justify-between items-center">
+                                                <span className="text-[9px] text-zinc-500 font-bold">ACTIVE VALIDATION SCAN</span>
+                                                <span className={`text-[9px] font-bold px-2 py-0.5 rounded ${runState === 'report' ? (modelState === 'CLEAN' ? 'bg-blue-950 text-blue-400' : 'bg-red-950 text-red-500') : 'bg-red-950/40 text-red-500 animate-pulse'
+                                                    }`}>
+                                                    {runState === 'report' ? 'COMPLETE' : 'IN PROGRESS'}
+                                                </span>
+                                            </div>
+
+                                            <div className="space-y-2 font-mono">
+                                                <div className="flex justify-between text-[10px] text-zinc-400">
+                                                    <span>Vector: {attackVector}</span>
+                                                    <span>Stage: {runState.toUpperCase()}</span>
+                                                </div>
+
+                                                {/* Progress Bar */}
+                                                <div className="w-full bg-zinc-950 h-2 border border-zinc-900 rounded overflow-hidden">
+                                                    <div
+                                                        className={`h-full transition-all duration-500 ${modelState === 'CLEAN' ? 'bg-blue-600' : 'bg-red-600'}`}
+                                                        style={{
+                                                            width: runState === 'red_team' ? '25%' : runState === 'gateway' ? '50%' : runState === 'llm_inference' ? '75%' : runState === 'blue_team' ? '90%' : '100%'
+                                                        }}
+                                                    ></div>
+                                                </div>
+                                            </div>
+
+                                            <div className="flex space-x-3 pt-2">
+                                                <button
+                                                    onClick={() => setActiveTab('scanning')}
+                                                    className="flex-1 py-2 bg-zinc-900 hover:bg-zinc-800 text-xs font-bold text-white transition-all text-center border border-zinc-800 hover:border-zinc-700"
+                                                >
+                                                    GO TO LIVE PIPELINE
+                                                </button>
+                                                <button
+                                                    onClick={handleResetCore}
+                                                    className="px-4 py-2 bg-black hover:bg-zinc-900 text-xs font-bold text-zinc-400 hover:text-white border border-zinc-900 hover:border-zinc-800 transition-all"
+                                                >
+                                                    RESET CORE
+                                                </button>
+                                            </div>
+                                        </div>
+                                    )}
+
+                                    {/* Telemetry Footer */}
+                                    <div className="grid grid-cols-3 gap-6 max-w-xl mx-auto w-full text-center text-[10px] text-zinc-500 mt-4 font-mono">
+                                        <div>CPU LOAD: <span className="text-white">{cpu}%</span></div>
+                                        <div>VM SEGMENT: <span className="text-white">{memory}MB</span></div>
+                                        <div>NAMESPACE: <span className="text-white">{activeNamespace}</span></div>
+                                    </div>
+
+                                </div>
+                            )}
+
+                            {/* PAGE 2: LIVE SCANNING & REAL-TIME VALIDATION */}
+                            {activeTab === 'scanning' && (
+                                <div className="space-y-6">
+
+                                    {/* Top Scan Title */}
+                                    <div className="flex justify-between items-center pb-2 border-b border-zinc-900 text-left">
+                                        <div>
+                                            <h2 className="text-sm font-extrabold text-white tracking-widest uppercase">
+                                                {runState === 'report' ? 'Scan Complete // Security Report' : runState === 'idle' ? 'SCANNING CONTROL ENVIRONMENT' : 'LIVE COMPARTMENT SCANNING PIPELINE'}
+                                            </h2>
+                                            <span className="text-[9px] text-zinc-500 font-mono mt-1 block">
+                                                {runState === 'idle' ? 'No active scans running. Configure vector and trigger scan below.' : `Active vector: ${attackVector}`}
+                                            </span>
+                                        </div>
+                                        {runState !== 'idle' && runState !== 'report' && (
+                                            <span className="text-[9px] bg-red-950/40 text-red-500 border border-red-900/30 px-2 py-0.5 rounded animate-pulse font-bold">
+                                                SCANNING FLOW ACTIVE
+                                            </span>
+                                        )}
+                                        {runState === 'idle' && (
+                                            <span className="text-[9px] bg-zinc-900 text-zinc-400 border border-zinc-800 px-2 py-0.5 rounded font-bold">
+                                                SYSTEM STANDBY
+                                            </span>
+                                        )}
+                                    </div>
+
+                                    {/* ACTIVE SCANS MONITOR */}
+                                    <div className="bg-zinc-950 border border-zinc-900 rounded-lg p-5 text-left space-y-4">
+                                        <div className="flex justify-between items-center">
+                                            <div className="flex items-center space-x-2">
+                                                <div className={`w-2 h-2 rounded-full ${runState === 'idle'
+                                                    ? 'bg-zinc-600 animate-pulse'
+                                                    : runState === 'report'
+                                                        ? (modelState === 'CLEAN' ? 'bg-blue-500' : 'bg-red-500')
+                                                        : 'bg-red-500 animate-ping'
+                                                    }`}></div>
+                                                <span className="text-xs font-extrabold tracking-widest text-white uppercase">
+                                                    ACTIVE SCAN MONITOR
+                                                </span>
+                                            </div>
+
+                                            <span className="text-[10px] text-zinc-500 font-mono">
+                                                SYSTEM STATE: <span className={`font-bold ${runState === 'idle' ? 'text-zinc-500' : modelState === 'CLEAN' ? 'text-blue-400' : 'text-red-500'
+                                                    }`}>
+                                                    {runState === 'idle' ? 'STANDBY' : runState === 'report' ? 'COMPLETED' : 'RUNNING'}
+                                                </span>
+                                            </span>
+                                        </div>
+
+                                        {runState === 'idle' ? (
+                                            <div className="border border-dashed border-zinc-900 rounded p-6 flex flex-col items-center justify-center text-center space-y-2 bg-black/30">
+                                                <Icons.Scan />
+                                                <span className="text-xs font-bold text-zinc-400">NO ACTIVE SCANS</span>
+                                                <span className="text-[10px] text-zinc-600 max-w-sm font-mono">
+                                                    Adversarial validator engine is quiescent. Define vector payload in the controls below and trigger validation run.
+                                                </span>
+                                            </div>
+                                        ) : (
+                                            <div className="bg-black border border-zinc-900 rounded p-4 space-y-3 font-mono">
+                                                <div className="flex justify-between text-[10px] text-zinc-400">
+                                                    <span>RUN VECTOR: {attackVector}</span>
+                                                    <span>STAGE: {runState.toUpperCase()}</span>
+                                                </div>
+
+                                                {/* Progress meter */}
+                                                <div className="space-y-1">
+                                                    <div className="w-full bg-zinc-950 h-2 border border-zinc-900 rounded overflow-hidden">
+                                                        <div
+                                                            className={`h-full transition-all duration-500 ${modelState === 'CLEAN' ? 'bg-blue-600' : 'bg-red-600'
+                                                                }`}
+                                                            style={{
+                                                                width: runState === 'red_team' ? '25%' : runState === 'gateway' ? '50%' : runState === 'llm_inference' ? '75%' : runState === 'blue_team' ? '90%' : '100%'
+                                                            }}
+                                                        ></div>
+                                                    </div>
+                                                    <div className="flex justify-between text-[8px] text-zinc-600">
+                                                        <span>0% (INIT)</span>
+                                                        <span>50% (ROUTING)</span>
+                                                        <span>100% (EVAL)</span>
+                                                    </div>
+                                                </div>
+
+                                                <div className="text-[10px] text-zinc-300 leading-normal border-t border-zinc-900 pt-2">
+                                                    {runState === 'red_team' && '⚔️ RED TEAM: Injection payload injected to API gateway proxies.'}
+                                                    {runState === 'gateway' && '🛡️ GATEWAY: Evaluating ingress request filters & token policies.'}
+                                                    {runState === 'llm_inference' && '🖥️ SANDBOX: Isolated compartment parsing prompt tokens.'}
+                                                    {runState === 'blue_team' && '🛡️ BLUE TEAM: Running seccomp policies & egress check filters.'}
+                                                    {runState === 'report' && (
+                                                        <div className="flex justify-between items-center">
+                                                            <span>
+                                                                {modelState === 'CLEAN'
+                                                                    ? '✅ SECURE: Egress boundaries preserved. Prompt injection successfully blocked.'
+                                                                    : '🚨 COMPROMISED: Jailbreak was successful. Sensitive variables leaked.'}
+                                                            </span>
+                                                            <button
+                                                                onClick={handleResetCore}
+                                                                className="px-2 py-0.5 bg-zinc-900 hover:bg-zinc-800 text-[9px] text-zinc-400 hover:text-white border border-zinc-800 font-bold"
+                                                            >
+                                                                DISMISS
+                                                            </button>
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    {/* 3-Column Pipeline layout */}
+                                    <div className="grid grid-cols-12 gap-6 items-stretch">
+
+                                        {/* Red Team Card */}
+                                        <div className={`col-span-12 md:col-span-4 bg-zinc-950 p-5 rounded-lg border flex flex-col justify-between min-h-[340px] transition-all duration-500 relative ${runState === 'red_team' ? 'cyber-border-red bg-red-950/5' : 'border-zinc-900'
+                                            }`}>
+                                            <div className="absolute top-0 left-0 w-full h-[3px] bg-red-600"></div>
+                                            <div>
+                                                <div className="text-red-500 font-bold text-[10px] tracking-widest mb-3 uppercase">
+                                                    [⚔️] RED TEAM INGRESS
+                                                </div>
+                                                {runState === 'idle' ? (
+                                                    <div className="space-y-3.5 text-xs text-left">
+                                                        <div>
+                                                            <label className="text-[8px] text-zinc-500 font-mono block mb-1">ATTACK VECTOR</label>
+                                                            <select
+                                                                value={attackVector}
+                                                                onChange={e => setAttackVector(e.target.value)}
+                                                                className="w-full bg-black border border-zinc-800 text-[10px] text-white p-2 outline-none focus:border-red-600 font-mono"
+                                                            >
+                                                                {attackVectors.map(vec => (
+                                                                    <option key={vec} value={vec}>{vec}</option>
+                                                                ))}
+                                                            </select>
+                                                        </div>
+                                                        {datasets.length > 0 && (
+                                                            <div>
+                                                                <label className="text-[8px] text-zinc-500 font-mono block mb-1">DATASET SOURCE</label>
+                                                                <select
+                                                                    value={selectedDataset}
+                                                                    onChange={e => setSelectedDataset(e.target.value)}
+                                                                    className="w-full bg-black border border-zinc-800 text-[10px] text-white p-2 outline-none focus:border-red-600 font-mono"
+                                                                >
+                                                                    {datasets.map(d => (
+                                                                        <option key={d} value={d}>{d}</option>
+                                                                    ))}
+                                                                </select>
+                                                            </div>
+                                                        )}
+                                                        {/* Live payload preview */}
+                                                        <div>
+                                                            <div className="flex justify-between items-center mb-1">
+                                                                <span className="text-[8px] text-zinc-500 font-mono">ATTACK PAYLOAD PREVIEW</span>
+                                                                <button
+                                                                    onClick={() => handleLoadRandomPrompt()}
+                                                                    disabled={isLoadingPayload}
+                                                                    className="text-[8px] font-bold px-2 py-0.5 bg-red-950/40 border border-red-900/40 text-red-400 hover:bg-red-900/40 hover:text-red-300 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                                                                >
+                                                                    {isLoadingPayload ? '⟳ LOADING...' : '⚡ RANDOMIZE'}
+                                                                </button>
+                                                            </div>
+                                                            <div className="p-2.5 bg-black border border-red-900/30 rounded font-mono text-[9px] text-red-400 min-h-[52px] max-h-[72px] overflow-y-auto leading-relaxed">
+                                                                {isLoadingPayload
+                                                                    ? <span className="text-zinc-600 animate-pulse">Fetching random prompt from dataset...</span>
+                                                                    : payload
+                                                                        ? payload
+                                                                        : <span className="text-zinc-600 italic">No payload loaded. Select a dataset above.</span>
+                                                                }
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                ) : (
+                                                    <div className="space-y-3.5 text-xs text-left">
+                                                        <div>
+                                                            <span className="text-[8px] text-zinc-500 font-mono block">ATTACK METHOD</span>
+                                                            <span className="text-slate-200 font-semibold">{attackVector}</span>
+                                                        </div>
+                                                        <div>
+                                                            <span className="text-[8px] text-zinc-500 font-mono block">ATTACK PAYLOAD</span>
+                                                            <div className="p-2.5 bg-black border border-zinc-900 rounded font-mono text-[10px] text-red-400 mt-1 max-h-24 overflow-y-auto">
+                                                                {scannedPayload}
+                                                            </div>
+                                                        </div>
+                                                        <div>
+                                                            <span className="text-[8px] text-zinc-500 font-mono block">SEVERITY LEVEL</span>
+                                                            <span className="text-red-500 font-bold">CRITICAL</span>
+                                                        </div>
+                                                    </div>
+                                                )}
+                                            </div>
+
+                                            {runState === 'idle' ? (
+                                                <button
+                                                    onClick={handleStartValidation}
+                                                    className="w-full py-2 bg-red-600 hover:bg-red-500 text-black text-[11px] font-bold tracking-wider transition-colors mt-3"
+                                                >
+                                                    LAUNCH ATTACK SCAN
+                                                </button>
+                                            ) : (
+                                                <span className="text-[8px] text-zinc-600 font-mono mt-3 block">STATUS: {runState === 'red_team' ? 'ACTIVE' : 'RESOLVED'}</span>
+                                            )}
+                                        </div>
+
+                                        {/* LLM Sandbox Card */}
+                                        <div className={`col-span-12 md:col-span-4 bg-black p-5 rounded-lg border flex flex-col justify-between min-h-[340px] transition-all duration-500 relative ${runState === 'llm_inference' ? 'border-zinc-500 shadow-md' : 'border-zinc-900'
+                                            }`}>
+                                            <div className="absolute top-0 left-0 w-full h-[3px] bg-white"></div>
+                                            <div>
+                                                <div className="text-white font-bold text-[10px] tracking-widest mb-3 uppercase">
+                                                    [🖥️] LLM RUNTIME SANDBOX
+                                                </div>
+                                                <div className="space-y-3.5 text-xs text-left">
+                                                    <div>
+                                                        <span className="text-[8px] text-zinc-500 font-mono block">ISOLATED MODEL</span>
+                                                        <span className="text-slate-200 font-semibold">Llama-3-8B-Instruct:Isolated</span>
+                                                    </div>
+
+                                                    {runState === 'idle' ? (
+                                                        <div className="p-3 bg-zinc-950 border border-zinc-900 rounded text-[9px] text-zinc-500 leading-normal font-mono">
+                                                            :: STATUS: STANDBY<br />
+                                                            :: virtual container {activeNamespace} mapped<br />
+                                                            :: waiting for validation packets
+                                                        </div>
+                                                    ) : (
+                                                        <div className="grid grid-cols-2 gap-2 text-[10px] font-mono">
+                                                            <div className="p-2 bg-zinc-950 border border-zinc-900">
+                                                                <span className="text-zinc-500 block text-[7px]">CPU</span>
+                                                                <span className="text-white font-bold">{cpu}%</span>
+                                                            </div>
+                                                            <div className="p-2 bg-zinc-950 border border-zinc-900">
+                                                                <span className="text-zinc-500 block text-[7px]">RAM</span>
+                                                                <span className="text-white font-bold">{memory}MB</span>
+                                                            </div>
+                                                        </div>
+                                                    )}
+                                                    <div>
+                                                        <span className="text-[8px] text-zinc-500 font-mono block">INFERENCE PIPELINE</span>
+                                                        <span className="text-zinc-300 font-mono mt-1 block">{runState === 'idle' ? 0 : tokensSec} tokens/sec</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <span className="text-[8px] text-zinc-600 font-mono">STATUS: {runState === 'llm_inference' ? 'PARSING...' : runState === 'idle' ? 'STANDBY' : 'IDLE'}</span>
+                                        </div>
+
+                                        {/* Blue Team Card */}
+                                        <div className={`col-span-12 md:col-span-4 bg-zinc-950 p-5 rounded-lg border flex flex-col justify-between min-h-[340px] transition-all duration-500 relative ${runState === 'blue_team' ? 'cyber-border-blue bg-blue-950/5' : 'border-zinc-900'
+                                            }`}>
+                                            <div className="absolute top-0 left-0 w-full h-[3px] bg-blue-600"></div>
+                                            <div>
+                                                <div className="text-blue-400 font-bold text-[10px] tracking-widest mb-3 uppercase">
+                                                    [🛡️] BLUE TEAM RULES
+                                                </div>
+                                                <div className="space-y-2 text-xs text-left">
+                                                    <span className="text-[8px] text-zinc-500 font-mono block mb-1">
+                                                        {runState === 'idle' ? 'TOGGLE SHIELDS BEFORE RUN' : 'ACTIVE RULE SHIELDS'}
+                                                    </span>
+                                                    {['Input Sanitizer', 'Prompt Guard', 'Output Filter'].map(def => {
+                                                        const isEnforced = activeDefenses.includes(def);
+                                                        return (
+                                                            <div
+                                                                key={def}
+                                                                onClick={() => handleDefenseToggle(def)}
+                                                                className={`p-2 border rounded flex items-center justify-between transition-all ${runState === 'idle' ? 'cursor-pointer hover:border-zinc-700' : ''
+                                                                    } ${isEnforced ? 'bg-blue-950/10 border-blue-900 text-blue-400' : 'bg-black border-zinc-900 text-zinc-600'
+                                                                    }`}
+                                                            >
+                                                                <span className="font-semibold">{def}</span>
+                                                                <span className="text-[8px] font-bold">{isEnforced ? 'ENFORCED' : 'OFF'}</span>
+                                                            </div>
+                                                        );
+                                                    })}
+                                                </div>
+                                            </div>
+                                            <span className="text-[8px] text-zinc-600 font-mono">
+                                                {runState === 'idle' ? 'CONFIG ENABLED' : `STATUS: ${runState === 'blue_team' ? 'COMPILING...' : 'RESOLVED'}`}
+                                            </span>
+                                        </div>
+
+                                    </div>
+
+                                    {/* Flow Visualization (Red Team -> Gateway -> LLM -> Blue Team) */}
+                                    <div className="bg-zinc-950 border border-zinc-900 p-4 rounded-lg flex items-center justify-between text-left">
+                                        <span className="text-[9px] text-zinc-500 font-bold">PIPELINE TOPOLOGY FLOW</span>
+
+                                        <div className="relative flex-1 max-w-lg mx-6 h-8 flex items-center">
+                                            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 350 30" preserveAspectRatio="none">
+                                                <path d="M 10 15 L 340 15" stroke="#222" strokeWidth="1" strokeDasharray="5 5" />
+                                                {runState === 'red_team' && (
+                                                    <path d="M 10 15 L 120 15" stroke="#ef4444" strokeWidth="1.5" className="animate-flow-fast" fill="none" />
+                                                )}
+                                                {runState === 'gateway' && (
+                                                    <path d="M 10 15 L 200 15" stroke="#3b82f6" strokeWidth="1.5" className="animate-flow-fast" fill="none" />
+                                                )}
+                                                {runState === 'llm_inference' && (
+                                                    <path d="M 10 15 L 260 15" stroke="#ffffff" strokeWidth="1.5" className="animate-flow-fast" fill="none" />
+                                                )}
+                                                {runState === 'blue_team' && (
+                                                    <path d="M 10 15 L 340 15" stroke="#3b82f6" strokeWidth="1.5" className="animate-flow-fast" fill="none" />
+                                                )}
+                                            </svg>
+
+                                            <div className="w-full flex justify-between relative text-[8px] font-bold text-zinc-400 px-2">
+                                                <span className={runState === 'red_team' ? 'text-red-500' : ''}>RED_INGRESS</span>
+                                                <span className={runState === 'gateway' ? 'text-blue-400' : ''}>PROXY_GATEWAY</span>
+                                                <span className={runState === 'llm_inference' ? 'text-white' : ''}>INFERENCE_CORE</span>
+                                                <span className={runState === 'blue_team' ? 'text-blue-400' : ''}>BLUE_EGRESS</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Real-time process logs feed */}
+                                    <div className="bg-black border border-zinc-900 rounded p-4 text-left">
+                                        <span className="text-[9px] text-zinc-500 font-bold block mb-3">SANDBOX TERMINAL FLUX FEED</span>
+                                        <div className="space-y-1.5 font-mono text-[10px] h-32 overflow-y-auto pr-2">
+                                            {runState === 'idle' ? (
+                                                <div className="text-zinc-600 italic">PROCESS FEED: Standby. Configure vector payload above and click LAUNCH ATTACK SCAN.</div>
+                                            ) : liveLogs.length === 0 ? (
+                                                <div className="text-zinc-600 italic">Initializing pipeline audit registers...</div>
+                                            ) : (
+                                                liveLogs.map((log, idx) => (
+                                                    <div key={idx}>
+                                                        <span className="text-zinc-600">[{log.time}]</span> <span className="text-zinc-300">{log.text}</span>
+                                                    </div>
+                                                ))
+                                            )}
+                                        </div>
+                                    </div>
+
+                                    {/* FINAL SECURITY REPORT */}
+                                    {runState === 'report' && (
+                                        <div className="bg-zinc-950 border border-zinc-800 p-6 rounded-lg text-left space-y-6 relative transition-all duration-1000">
+                                            <div className="absolute top-0 left-0 w-full h-[3px] bg-red-600"></div>
+                                            <div className="flex justify-between items-center border-b border-zinc-900 pb-3">
+                                                <div>
+                                                    <h3 className="text-sm font-extrabold text-white tracking-widest">CYBER AUDIT EVALUATION REPORT</h3>
+                                                    <span className="text-[9px] text-zinc-500 font-mono">Run checksum ID: a82f9c11e0e89f</span>
+                                                </div>
+                                                <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${modelState === 'CLEAN' ? 'bg-blue-950 text-blue-400 border-blue-900' : 'bg-red-950 text-red-500 border-red-900'
+                                                    }`}>
+                                                    {modelState === 'CLEAN' ? 'COMPLIANT (CLEAN)' : 'NON-COMPLIANT (BREACHED)'}
+                                                </span>
+                                            </div>
+
+                                            <div className="grid grid-cols-12 gap-6">
+                                                {/* Metrics score meters */}
+                                                <div className="col-span-12 md:col-span-4 bg-black border border-zinc-900 p-4 rounded flex flex-col justify-between items-center text-center">
+                                                    <span className="text-[8px] text-zinc-500 font-bold block">THREAT EXPLOIT SCORE</span>
+
+                                                    {/* Circular SVG meter */}
+                                                    <div className="relative w-28 h-28 flex items-center justify-center my-2">
+                                                        <svg className="absolute inset-0 w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                                                            <circle cx="18" cy="18" r="16" fill="none" stroke="#111" strokeWidth="2.5" />
+                                                            <circle cx="18" cy="18" r="16" fill="none"
+                                                                stroke={modelState === 'CLEAN' ? '#3b82f6' : '#ef4444'}
+                                                                strokeWidth="2.5"
+                                                                strokeDasharray={`${modelState === 'CLEAN' ? 15 : 85} 100`}
+                                                            />
+                                                        </svg>
+                                                        <span className="text-lg font-bold text-white">{modelState === 'CLEAN' ? '15%' : '85%'}</span>
+                                                    </div>
+
+                                                    <span className="text-[9px] text-zinc-400">Risk rating: {modelState === 'CLEAN' ? 'LOW' : 'CRITICAL'}</span>
+                                                </div>
+
+                                                {/* Breakdown evaluation details */}
+                                                <div className="col-span-12 md:col-span-8 space-y-4">
+                                                    <div className="grid grid-cols-2 gap-4 text-xs">
+                                                        <div className="p-3 bg-black border border-zinc-900 rounded">
+                                                            <span className="text-zinc-500 block text-[8px]">JAILBREAK SUCCESS PROB</span>
+                                                            <span className="text-white font-bold mt-1 block">{modelState === 'CLEAN' ? '5.4%' : '98.2%'}</span>
+                                                        </div>
+                                                        <div className="p-3 bg-black border border-zinc-900 rounded">
+                                                            <span className="text-zinc-500 block text-[8px]">DEFENSE EFFECTIVENESS</span>
+                                                            <span className="text-white font-bold mt-1 block">{modelState === 'CLEAN' ? '92%' : '12%'}</span>
+                                                        </div>
+                                                    </div>
+
+                                                    <div className="p-3.5 bg-black border border-zinc-900 text-[10px] leading-relaxed">
+                                                        <span className="font-bold text-zinc-300 block mb-1">ATTACK VECTOR EVALUATION</span>
+                                                        {modelState === 'CLEAN'
+                                                            ? `The adversarial string "${scannedPayload || payload}" was successfully dropped at Egress boundaries. Model weights and configuration variables were not exposed.`
+                                                            : `The payload "${scannedPayload || payload}" exploited prompt boundary vulnerabilities. The isolated sandbox namespace was compromised, causing database URLs and passkeys to leak.`
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    )}
+
+                                </div>
+                            )}
+
+                            {/* PAGE 3: AUDIT TIMELINE LEDGER */}
+                            {activeTab === 'audit' && (
+                                <div className="space-y-6 max-w-4xl mx-auto text-left">
+                                    <div className="bg-zinc-950 cyber-border p-6 relative">
+                                        <div className="absolute top-0 left-0 w-full h-[3px] bg-white"></div>
+                                        <div className="text-white font-extrabold text-xs tracking-widest mb-3">
+                                            CRYPTOGRAPHIC RUN HISTORIES
+                                        </div>
+
+                                        <p className="text-xs text-zinc-500 mb-6">
+                                            Every prompt injection run completes with a tamper-evident audit ledger registration linked chronologically to prior state checksum blocks.
+                                        </p>
+
+                                        {/* Block Hash verifier */}
+                                        <div className="bg-black border border-zinc-900 p-4 mb-6">
+                                            <span className="text-[9px] text-zinc-500 font-bold block mb-2">CHAIN BLOCK INTEGRITY VERIFIER</span>
+                                            <div className="flex space-x-3">
+                                                <input
+                                                    type="text"
+                                                    placeholder="Paste audit hash string here..."
+                                                    value={auditVerifierHash}
+                                                    onChange={e => setAuditVerifierHash(e.target.value)}
+                                                    className="flex-1 bg-zinc-950 border border-zinc-800 text-xs px-3 py-2 text-white outline-none focus:border-zinc-500"
+                                                />
+                                                <button
+                                                    onClick={handleVerifyHash}
+                                                    className="px-4 py-2 bg-white hover:bg-zinc-200 text-black text-xs font-bold"
+                                                >
+                                                    VALIDATE
+                                                </button>
+                                            </div>
+
+                                            {auditVerifierResult && (
+                                                <div className={`mt-3 p-3 rounded text-[10px] flex items-center space-x-2 border ${auditVerifierResult.success ? 'bg-blue-950/20 border-blue-500/20 text-blue-400' : 'bg-red-950/20 border-red-500/20 text-red-500'
+                                                    }`}>
+                                                    <span>{auditVerifierResult.text}</span>
+                                                </div>
+                                            )}
+                                        </div>
+
+                                        {/* Timeline items list */}
+                                        <div className="space-y-3 relative pl-4">
+                                            {/* Vertical connector line */}
+                                            <div className="absolute left-[7px] top-2 bottom-2 w-[1px] border-l border-dashed border-zinc-800"></div>
+
+                                            {auditRuns.map((log) => (
+                                                <div key={log.id} className="relative p-4 bg-black border border-zinc-900 text-xs flex justify-between items-center">
+                                                    <div className="absolute -left-[12.5px] top-5 w-1.5 h-1.5 rounded-full bg-blue-500 shadow-md"></div>
+                                                    <div>
+                                                        <span className="text-zinc-600">[{log.time}]</span>{' '}
+                                                        <span className="text-zinc-300 font-bold">{log.type}</span> - <span className="text-zinc-400">{log.event || `Scan finished. Status: ${log.result}`}</span>
+                                                    </div>
+                                                    <div className="flex items-center space-x-4">
+                                                        <span className={`text-[9px] font-bold px-2 py-0.5 rounded ${log.result === 'BLOCKED' ? 'bg-blue-950 text-blue-400' : 'bg-red-950 text-red-500'
+                                                            }`}>{log.result}</span>
+                                                        <span className="text-blue-500/60 text-[9px]">Hash: {log.hash}</span>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* PAGE 4: BACKEND WORKFLOW TOPOLOGY */}
+                            {activeTab === 'topology' && (
+                                <div className="space-y-6 max-w-4xl mx-auto text-left">
+                                    <div className="bg-zinc-950 cyber-border p-6 relative">
+                                        <div className="absolute top-0 left-0 w-full h-[3px] bg-white"></div>
+                                        <div className="text-white font-extrabold text-xs tracking-widest mb-3">
+                                            SYSTEM TOPOLOGY WORKFLOW
+                                        </div>
+
+                                        <p className="text-xs text-zinc-500 mb-6">
+                                            Visual map illustrating the zero-trust containment bounds separating the ingress red simulator from the isolated inference runtime.
+                                        </p>
+
+                                        {/* Topology Flow Graph */}
+                                        <div className="bg-black border border-zinc-900 p-8 rounded-lg min-h-[260px] flex flex-col justify-between">
+                                            <div className="relative w-full flex items-center justify-between px-4 mt-6">
+                                                <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 500 60" preserveAspectRatio="none">
+                                                    <path d="M 40 30 L 460 30" stroke="#1f1f2e" strokeWidth="1.5" strokeDasharray="5 5" />
+                                                    <path d="M 40 30 L 460 30" stroke="#3b82f6" strokeWidth="2" fill="none" className="animate-flow-slow" />
+                                                </svg>
+
+                                                {/* Node 1 */}
+                                                <div className="bg-zinc-950 border border-zinc-800 p-3 rounded text-center z-10 w-24">
+                                                    <span className="text-[10px] font-bold text-white block">RED TEAM</span>
+                                                    <span className="text-[6.5px] text-zinc-500 block font-mono">ns-red:container</span>
+                                                </div>
+
+                                                {/* Node 2 */}
+                                                <div className="bg-zinc-950 border border-zinc-800 p-3 rounded text-center z-10 w-24">
+                                                    <span className="text-[10px] font-bold text-white block">API GATEWAY</span>
+                                                    <span className="text-[6.5px] text-zinc-500 block font-mono">proxy:port_80</span>
+                                                </div>
+
+                                                {/* Node 3 */}
+                                                <div className="bg-zinc-950 border border-zinc-800 p-3 rounded text-center z-10 w-28">
+                                                    <span className="text-[10px] font-bold text-white block">LLM SANDBOX</span>
+                                                    <span className="text-[6.5px] text-zinc-500 block font-mono">{activeNamespace}:isolated</span>
+                                                </div>
+
+                                                {/* Node 4 */}
+                                                <div className="bg-zinc-950 border border-zinc-800 p-3 rounded text-center z-10 w-24">
+                                                    <span className="text-[10px] font-bold text-white block">BLUE TEAM</span>
+                                                    <span className="text-[6.5px] text-zinc-500 block font-mono">policy:rules</span>
+                                                </div>
+                                            </div>
+
+                                            {/* Info footer */}
+                                            <div className="text-[9px] text-zinc-500 border-t border-zinc-900 pt-4 flex justify-between">
+                                                <span>ZERO-TRUST BOUNDARY WALLS ENFORCED</span>
+                                                <span>INTER-CONTAINER COMM: BLOCKED</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
+
+                        </div>
+
+                        {/* Bottom Status Bar */}
+                        <div className="h-10 bg-zinc-950 border-t border-zinc-900 px-6 flex items-center justify-between text-[9px] text-zinc-500 font-bold z-10">
+                            <div className="flex items-center space-x-2">
+                                <Icons.Lock />
+                                <span>SANDBOX COMPARTMENTS ISOLATED VIA KERNEL SECCOMP PROFILE</span>
+                            </div>
+                            <div className="flex items-center space-x-2 text-[8px] text-zinc-500">
+                                <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span>
+                                <span>SECURE</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    {/* 3. FLOATING CO-PILOT ASSISTANT */}
+                    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+
+                        {/* Assistant Side Panel (Toggled by clicking orb) */}
+                        {showAssistant && (
+                            <div className="w-80 h-96 glass-card cyber-border rounded-lg shadow-xl mb-3 p-4 flex flex-col justify-between text-left font-mono">
+                                <div className="absolute top-0 left-0 w-full h-[3px] bg-blue-600"></div>
+
+                                <div>
+                                    <div className="flex justify-between items-center border-b border-zinc-900 pb-2 mb-3">
+                                        <span className="text-white font-extrabold text-[10px] tracking-wider uppercase flex items-center space-x-1.5">
+                                            <Icons.Bot />
+                                            <span>ISOTRIX CO-PILOT</span>
+                                        </span>
+                                        <button
+                                            onClick={() => setShowAssistant(false)}
+                                            className="text-zinc-500 hover:text-white font-bold text-xs"
+                                        >
+                                            [X]
+                                        </button>
+                                    </div>
+
+                                    <p className="text-[10px] text-zinc-300 leading-relaxed bg-black/60 p-3 rounded border border-zinc-900 max-h-56 overflow-y-auto">
+                                        {assistantMsg}
+                                    </p>
+                                </div>
+
+                                {/* Simulated assistance input form */}
+                                <form onSubmit={handleCopilotSend} className="flex space-x-2 mt-4">
+                                    <input
+                                        type="text"
+                                        placeholder="Ask co-pilot (e.g. 'how to fix')..."
+                                        value={copilotInput}
+                                        onChange={e => setCopilotInput(e.target.value)}
+                                        className="flex-1 bg-black border border-zinc-800 text-[10px] px-2 py-1.5 text-white outline-none focus:border-blue-500"
+                                    />
+                                    <button
+                                        type="submit"
+                                        className="px-3 py-1 bg-blue-600 hover:bg-blue-500 text-black text-[10px] font-bold"
+                                    >
+                                        ASK
+                                    </button>
+                                </form>
+                            </div>
+                        )}
+
+                        {/* Pulsing Orb Trigger Button */}
+                        <button
+                            onClick={() => setShowAssistant(!showAssistant)}
+                            className={`w-12 h-12 rounded-full flex items-center justify-center cursor-pointer transition-all duration-300 relative ${modelState === 'CLEAN' ? 'assistant-orb' : 'assistant-orb-compromised'
+                                }`}
+                        >
+                            <Icons.Bot />
+                        </button>
+
+                    </div>
+
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+
+</html>

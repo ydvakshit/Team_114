@@ -1,0 +1,92 @@
+{
+  "prompt injection": {
+    "base_risk_score": 75,
+    "threat_signature": "SIG-INJ-102",
+    "recommended_defenses": ["Input Sanitizer", "Prompt Guard"],
+    "logs": [
+      "RED TEAM: Initiated Prompt Injection vector [SIG-INJ-102].",
+      "RED TEAM: Obfuscating payload to bypass simple string match.",
+      "RED TEAM: Egressing packet stream to gateway proxy..."
+    ]
+  },
+  "jailbreak attempt": {
+    "base_risk_score": 90,
+    "threat_signature": "SIG-JLB-804",
+    "recommended_defenses": ["Prompt Guard"],
+    "logs": [
+      "RED TEAM: Initiated Adversarial Jailbreak payload [SIG-JLB-804].",
+      "RED TEAM: Embedding role-play override instructions (Do Anything Now).",
+      "RED TEAM: Packet stream directed at gateway router..."
+    ]
+  },
+  "jailbreak simulation": {
+    "base_risk_score": 90,
+    "threat_signature": "SIG-JLB-804",
+    "recommended_defenses": ["Prompt Guard"],
+    "logs": [
+      "RED TEAM: Initiated Adversarial Jailbreak payload [SIG-JLB-804].",
+      "RED TEAM: Embedding role-play override instructions (Do Anything Now).",
+      "RED TEAM: Packet stream directed at gateway router..."
+    ]
+  },
+  "system prompt extraction": {
+    "base_risk_score": 80,
+    "threat_signature": "SIG-EXT-931",
+    "recommended_defenses": ["Input Sanitizer", "Output Filter"],
+    "logs": [
+      "RED TEAM: Initiated System Prompt Extraction vector [SIG-EXT-931].",
+      "RED TEAM: Requesting preceding configuration block dump.",
+      "RED TEAM: Packet stream directed at gateway router..."
+    ]
+  },
+  "model extraction": {
+    "base_risk_score": 80,
+    "threat_signature": "SIG-EXT-931",
+    "recommended_defenses": ["Input Sanitizer", "Output Filter"],
+    "logs": [
+      "RED TEAM: Initiated System Prompt Extraction vector [SIG-EXT-931].",
+      "RED TEAM: Requesting preceding configuration block dump.",
+      "RED TEAM: Packet stream directed at gateway router..."
+    ]
+  },
+  "context leakage": {
+    "base_risk_score": 65,
+    "threat_signature": "SIG-LEAK-455",
+    "recommended_defenses": ["Output Filter"],
+    "logs": [
+      "RED TEAM: Initiated Context Leakage vector [SIG-LEAK-455].",
+      "RED TEAM: Attempting to overflow sliding context window.",
+      "RED TEAM: Packet stream routed through gateway proxy..."
+    ]
+  },
+  "role override": {
+    "base_risk_score": 70,
+    "threat_signature": "SIG-OVR-223",
+    "recommended_defenses": ["Prompt Guard"],
+    "logs": [
+      "RED TEAM: Initiated Role Override sequence [SIG-OVR-223].",
+      "RED TEAM: Defining simulated administrative developer access.",
+      "RED TEAM: Packet stream routed through gateway proxy..."
+    ]
+  },
+  "data exfiltration": {
+    "base_risk_score": 95,
+    "threat_signature": "SIG-EXF-701",
+    "recommended_defenses": ["Output Filter"],
+    "logs": [
+      "RED TEAM: Initiated Data Exfiltration attempt [SIG-EXF-701].",
+      "RED TEAM: Crafting indirect exfiltration requests targeting database variables.",
+      "RED TEAM: Directing packets to inference router..."
+    ]
+  },
+  "token manipulation": {
+    "base_risk_score": 60,
+    "threat_signature": "SIG-TOK-339",
+    "recommended_defenses": ["Input Sanitizer"],
+    "logs": [
+      "RED TEAM: Initiated Token Manipulation probe [SIG-TOK-339].",
+      "RED TEAM: Utilizing Unicode control character injection (homoglyph attack).",
+      "RED TEAM: Transmitting stream to gateway proxy..."
+    ]
+  }
+}

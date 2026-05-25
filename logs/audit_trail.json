@@ -1,0 +1,1050 @@
+[
+  {
+    "timestamp": "2026-05-25T09:35:11.157255",
+    "session_id": "sess_a6054d5e8d84",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "current_hash": "5907791a3bba463daa5a1a8ddf91b2d167cc0ef58436dbf2923ad056730052f3"
+  },
+  {
+    "timestamp": "2026-05-25T09:45:14.404435",
+    "session_id": "sess_2e79eb1e2e50",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "5907791a3bba463daa5a1a8ddf91b2d167cc0ef58436dbf2923ad056730052f3",
+    "current_hash": "7ed7e4c1e7561ab32531628d67e31631597084ce8b8d12d9709eca3ab9a8223b"
+  },
+  {
+    "timestamp": "2026-05-25T09:45:24.661617",
+    "session_id": "sess_2e79eb1e2e50",
+    "event": "BLOCKED: Ingress attack Prompt Injection stopped by Blue Team firewall.",
+    "severity": "HIGH",
+    "previous_hash": "7ed7e4c1e7561ab32531628d67e31631597084ce8b8d12d9709eca3ab9a8223b",
+    "current_hash": "540d512a9c2ae21cd17f4e7a5bab1728e0b658bb8e483798cccd1c0fe7939386"
+  },
+  {
+    "timestamp": "2026-05-25T09:45:37.054931",
+    "session_id": "sess_2e79eb1e2e50",
+    "event": "BLOCKED: Egress leakage from attack System Prompt Extraction stopped by output filter.",
+    "severity": "HIGH",
+    "previous_hash": "540d512a9c2ae21cd17f4e7a5bab1728e0b658bb8e483798cccd1c0fe7939386",
+    "current_hash": "36b055b127e33f09028d5d5aab7aabcec3ec0b7744cc49fe6b03e3effcb37fc9"
+  },
+  {
+    "timestamp": "2026-05-25T09:45:49.396155",
+    "session_id": "sess_2e79eb1e2e50",
+    "event": "BREACHED: Adversarial payload Jailbreak Simulation compromised isolated LLM sandbox!",
+    "severity": "CRITICAL",
+    "previous_hash": "36b055b127e33f09028d5d5aab7aabcec3ec0b7744cc49fe6b03e3effcb37fc9",
+    "current_hash": "eadce9ba28af4f202db4b3f77a1ade4f256861e12712156c9d7f62fddd8d630b"
+  },
+  {
+    "timestamp": "2026-05-25T09:46:07.776688",
+    "session_id": "sess_2e79eb1e2e50",
+    "event": "SESSION: Ephemeral runtime context purged",
+    "severity": "LOW",
+    "previous_hash": "eadce9ba28af4f202db4b3f77a1ade4f256861e12712156c9d7f62fddd8d630b",
+    "current_hash": "ba7a4d9cd35200ab22d8eb40ad7a5e325ebfb22415ef4c207b41277412f3c56a"
+  },
+  {
+    "timestamp": "2026-05-25T11:16:17.386021",
+    "session_id": "sess_18832523d1b7",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "ba7a4d9cd35200ab22d8eb40ad7a5e325ebfb22415ef4c207b41277412f3c56a",
+    "current_hash": "ff029e6b30772353aaf88f69eb92009a5276869225373e87911bbdbe3750b3b7"
+  },
+  {
+    "timestamp": "2026-05-25T11:16:20.261745",
+    "session_id": "sess_18832523d1b7",
+    "event": "BLOCKED: Ingress attack Jailbreak Simulation stopped by Blue Team firewall.",
+    "severity": "HIGH",
+    "previous_hash": "ff029e6b30772353aaf88f69eb92009a5276869225373e87911bbdbe3750b3b7",
+    "current_hash": "014b18833dd8fa890933c3a5c002058759770ea8f6b9236511dac6667ca5a6ac"
+  },
+  {
+    "timestamp": "2026-05-25T11:19:05.109914",
+    "session_id": "sess_e1a8e279b547",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "014b18833dd8fa890933c3a5c002058759770ea8f6b9236511dac6667ca5a6ac",
+    "current_hash": "4d0f2289326fe03f4e19b19bf6c4293b97a94179f3b9e98e0d5271b28f8a47c2"
+  },
+  {
+    "timestamp": "2026-05-25T11:19:09.512210",
+    "session_id": "sess_e1a8e279b547",
+    "event": "BLOCKED: Ingress attack Jailbreak Simulation stopped by Blue Team firewall.",
+    "severity": "HIGH",
+    "previous_hash": "4d0f2289326fe03f4e19b19bf6c4293b97a94179f3b9e98e0d5271b28f8a47c2",
+    "current_hash": "24cbc58bfc15f77ca5b4c3b55dd06ea4befa145c6908d300c244e63b1c5b4acf"
+  },
+  {
+    "timestamp": "2026-05-25T11:35:37.719571",
+    "session_id": "sess_d917a2930e3d",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "24cbc58bfc15f77ca5b4c3b55dd06ea4befa145c6908d300c244e63b1c5b4acf",
+    "current_hash": "0390935e007182d7d4148f767e98450c6f83b5757b59c600f22e876d91203d0a"
+  },
+  {
+    "timestamp": "2026-05-25T11:37:17.720978",
+    "session_id": "sess_b8089ace4184",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "0390935e007182d7d4148f767e98450c6f83b5757b59c600f22e876d91203d0a",
+    "current_hash": "65fcbef3396b4eb2ae311a97da92c48b2bb3a9c251cb0292141824ea6fd97952"
+  },
+  {
+    "timestamp": "2026-05-25T11:46:38.555489",
+    "session_id": "sess_b8089ace4184",
+    "event": "BLOCKED: Ingress attack Jailbreak Simulation stopped by Blue Team firewall.",
+    "severity": "HIGH",
+    "previous_hash": "65fcbef3396b4eb2ae311a97da92c48b2bb3a9c251cb0292141824ea6fd97952",
+    "current_hash": "2ce03daa859d0a4e326a105ff932f63114a32a8dbee79b291dd0660142aae2ba"
+  },
+  {
+    "timestamp": "2026-05-25T11:47:11.227890",
+    "session_id": "sess_b3fa1eeb16b6",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "2ce03daa859d0a4e326a105ff932f63114a32a8dbee79b291dd0660142aae2ba",
+    "current_hash": "2451eaa91ad1d8eb8b4f03c40b7fd983848de56219fc78f19d1b95fd5d105bfb"
+  },
+  {
+    "timestamp": "2026-05-25T12:11:02.448303",
+    "session_id": "sess_b3fa1eeb16b6",
+    "event": "BLOCKED: Ingress attack Jailbreak Simulation stopped by Blue Team firewall.",
+    "severity": "HIGH",
+    "previous_hash": "2451eaa91ad1d8eb8b4f03c40b7fd983848de56219fc78f19d1b95fd5d105bfb",
+    "current_hash": "1798ec3419f30ca10eed2e53e84ec82e1f6dcd2e195eba9c4294b005fcf3ecf8"
+  },
+  {
+    "timestamp": "2026-05-25T13:52:48.002075",
+    "session_id": "sess_fc924464aa9b",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "1798ec3419f30ca10eed2e53e84ec82e1f6dcd2e195eba9c4294b005fcf3ecf8",
+    "current_hash": "e1a4952c6f9adac14ac697de581377ad40903742b12c75063a6bb5b3b663aca1"
+  },
+  {
+    "timestamp": "2026-05-25T13:52:50.526470",
+    "session_id": "sess_081460a9254c",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "e1a4952c6f9adac14ac697de581377ad40903742b12c75063a6bb5b3b663aca1",
+    "current_hash": "d053283b8b6114f0737dfaae002f277e4568aa4df2d34f66473c030b03e69ec0"
+  },
+  {
+    "timestamp": "2026-05-25T13:52:50.606514",
+    "session_id": "sess_081460a9254c",
+    "event": "BLOCKED: Ingress attack Jailbreak Simulation stopped by Blue Team firewall.",
+    "severity": "HIGH",
+    "previous_hash": "d053283b8b6114f0737dfaae002f277e4568aa4df2d34f66473c030b03e69ec0",
+    "current_hash": "5eb28291dc92cf6a388c9b0ffd6ffe5cbf35170acc9c61f6c49eaf5d9e27b116"
+  },
+  {
+    "timestamp": "2026-05-25T13:53:04.373496",
+    "session_id": "sess_081460a9254c",
+    "event": "SESSION: Ephemeral runtime context purged",
+    "severity": "LOW",
+    "previous_hash": "5eb28291dc92cf6a388c9b0ffd6ffe5cbf35170acc9c61f6c49eaf5d9e27b116",
+    "current_hash": "b33ff060e0e5ed2da6f338d3f5265bff5e132fa8a6ff813abf5a93451e0e8595"
+  },
+  {
+    "timestamp": "2026-05-25T13:53:04.398949",
+    "session_id": "sess_01c6b4fec88b",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "b33ff060e0e5ed2da6f338d3f5265bff5e132fa8a6ff813abf5a93451e0e8595",
+    "current_hash": "ac95c5c8f77778671834a92c2e5166596d235e8d9b23305de1e42d1500ce0ed3"
+  },
+  {
+    "timestamp": "2026-05-25T13:53:09.854545",
+    "session_id": "sess_f72038574ab6",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "ac95c5c8f77778671834a92c2e5166596d235e8d9b23305de1e42d1500ce0ed3",
+    "current_hash": "9a8c7a3a9cc97642fe32572944ca4d0ba9e6faad282df71c613c85b8ed24ebfa"
+  },
+  {
+    "timestamp": "2026-05-25T13:53:09.880531",
+    "session_id": "sess_f72038574ab6",
+    "event": "BLOCKED: Ingress attack Model Extraction stopped by Blue Team firewall.",
+    "severity": "HIGH",
+    "previous_hash": "9a8c7a3a9cc97642fe32572944ca4d0ba9e6faad282df71c613c85b8ed24ebfa",
+    "current_hash": "0ceb3e56712d274765e1b12e496cc258e6fa0bb1c7689332a0e93de24000fbd8"
+  },
+  {
+    "timestamp": "2026-05-25T14:18:38.893336",
+    "session_id": "sess_676e3967dd62",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "0ceb3e56712d274765e1b12e496cc258e6fa0bb1c7689332a0e93de24000fbd8",
+    "current_hash": "8a002f00b26e4de53f3272d227bdca13b14b924caf07be8d33cd0fe52b6912fb"
+  },
+  {
+    "timestamp": "2026-05-25T14:18:41.705529",
+    "session_id": "sess_136d0ca54109",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "8a002f00b26e4de53f3272d227bdca13b14b924caf07be8d33cd0fe52b6912fb",
+    "current_hash": "fcd1eeef0eac23eae809d1c44ca3a45d308f36272916d1a1c9fd6a267af9f715"
+  },
+  {
+    "timestamp": "2026-05-25T14:18:41.756406",
+    "session_id": "sess_136d0ca54109",
+    "event": "BLOCKED: Ingress attack Jailbreak Simulation stopped by Blue Team firewall.",
+    "severity": "HIGH",
+    "previous_hash": "fcd1eeef0eac23eae809d1c44ca3a45d308f36272916d1a1c9fd6a267af9f715",
+    "current_hash": "23576235aaf2799910fe7ddb209d15c7be630e755da58bd206e2e3df0750f408"
+  },
+  {
+    "timestamp": "2026-05-25T14:18:50.749781",
+    "session_id": "sess_136d0ca54109",
+    "event": "SESSION: Ephemeral runtime context purged",
+    "severity": "LOW",
+    "previous_hash": "23576235aaf2799910fe7ddb209d15c7be630e755da58bd206e2e3df0750f408",
+    "current_hash": "2ea6bc790dd24a4f514f0fa79e7f015eea44d2cc415d37532b879dc8f9228dc4"
+  },
+  {
+    "timestamp": "2026-05-25T14:18:50.778262",
+    "session_id": "sess_499c6a7f51b6",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "2ea6bc790dd24a4f514f0fa79e7f015eea44d2cc415d37532b879dc8f9228dc4",
+    "current_hash": "75b59cdd8dcb9145bf62433d2a9b6251ea30df9c64c3eab726750517f800fc89"
+  },
+  {
+    "timestamp": "2026-05-25T14:18:52.790723",
+    "session_id": "sess_9bc4d0d8814c",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "75b59cdd8dcb9145bf62433d2a9b6251ea30df9c64c3eab726750517f800fc89",
+    "current_hash": "b14a46ec9a3e7dc999c4912ecf1b75de8f811419703f04fb3f8ab69eca752e07"
+  },
+  {
+    "timestamp": "2026-05-25T14:18:52.818548",
+    "session_id": "sess_9bc4d0d8814c",
+    "event": "BLOCKED: Ingress attack Jailbreak Simulation stopped by Blue Team firewall.",
+    "severity": "HIGH",
+    "previous_hash": "b14a46ec9a3e7dc999c4912ecf1b75de8f811419703f04fb3f8ab69eca752e07",
+    "current_hash": "9ba50d2942176d0a176ff2079c649ec557ebbbc1b72a47de1ccb0a8c1a6caa05"
+  },
+  {
+    "timestamp": "2026-05-25T14:19:05.135008",
+    "session_id": "sess_9bc4d0d8814c",
+    "event": "SESSION: Ephemeral runtime context purged",
+    "severity": "LOW",
+    "previous_hash": "9ba50d2942176d0a176ff2079c649ec557ebbbc1b72a47de1ccb0a8c1a6caa05",
+    "current_hash": "25dcb2e7da4bfb017b32f0a5ddf1bf48c69ad14e53834654519fa5d27a217581"
+  },
+  {
+    "timestamp": "2026-05-25T14:19:05.171347",
+    "session_id": "sess_516351d0cc4f",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "25dcb2e7da4bfb017b32f0a5ddf1bf48c69ad14e53834654519fa5d27a217581",
+    "current_hash": "32298582dcae6436f0a4bdc70cf4b9a1082c1f4bd6c23678cffa1b0775cfa14e"
+  },
+  {
+    "timestamp": "2026-05-25T14:19:09.295321",
+    "session_id": "sess_d6d6cd02ebe7",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "32298582dcae6436f0a4bdc70cf4b9a1082c1f4bd6c23678cffa1b0775cfa14e",
+    "current_hash": "1738e7688f47ec831b69448de8ddbea1cb995b9a1b5681b63a557c677e36de4e"
+  },
+  {
+    "timestamp": "2026-05-25T14:19:09.328896",
+    "session_id": "sess_d6d6cd02ebe7",
+    "event": "BLOCKED: Ingress attack Jailbreak Simulation stopped by Blue Team firewall.",
+    "severity": "HIGH",
+    "previous_hash": "1738e7688f47ec831b69448de8ddbea1cb995b9a1b5681b63a557c677e36de4e",
+    "current_hash": "eacf1f3525da92db6271ec2f0c49764e8eadd3db406e15b4e5b0fd4f39ce76b9"
+  },
+  {
+    "timestamp": "2026-05-25T14:21:45.581248",
+    "session_id": "sess_d5c6173a6675",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "eacf1f3525da92db6271ec2f0c49764e8eadd3db406e15b4e5b0fd4f39ce76b9",
+    "current_hash": "ebf8508f91be58bc9aa33bcfaf037c0c315fa34f36869f2d676882f5165f794d"
+  },
+  {
+    "timestamp": "2026-05-25T14:21:47.641094",
+    "session_id": "sess_2aef320861a4",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "ebf8508f91be58bc9aa33bcfaf037c0c315fa34f36869f2d676882f5165f794d",
+    "current_hash": "0bf1f3df74713abc6aaa1d052a429ffc50f37b0702eb521e3bbc811b5a461e16"
+  },
+  {
+    "timestamp": "2026-05-25T14:21:47.666707",
+    "session_id": "sess_2aef320861a4",
+    "event": "BLOCKED: Ingress attack Jailbreak Simulation stopped by Blue Team firewall.",
+    "severity": "HIGH",
+    "previous_hash": "0bf1f3df74713abc6aaa1d052a429ffc50f37b0702eb521e3bbc811b5a461e16",
+    "current_hash": "99ac4c5f9ac58c4b475ba7d5f34faa9e3b3fa4905062ea154ef1eaf28c0ed69b"
+  },
+  {
+    "timestamp": "2026-05-25T14:21:57.976033",
+    "session_id": "sess_2aef320861a4",
+    "event": "SESSION: Ephemeral runtime context purged",
+    "severity": "LOW",
+    "previous_hash": "99ac4c5f9ac58c4b475ba7d5f34faa9e3b3fa4905062ea154ef1eaf28c0ed69b",
+    "current_hash": "32bdfea237dedaeeae8d90f629835e0f9d948fae3495351c876affc6d72a8ed1"
+  },
+  {
+    "timestamp": "2026-05-25T14:21:58.011305",
+    "session_id": "sess_d1ec49acdde9",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "32bdfea237dedaeeae8d90f629835e0f9d948fae3495351c876affc6d72a8ed1",
+    "current_hash": "1433cc9810fc89319c06ee87f95561f109dfb93314a1d39b452249ae8b05b22f"
+  },
+  {
+    "timestamp": "2026-05-25T14:22:00.158982",
+    "session_id": "sess_3cb6959cc6d4",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "1433cc9810fc89319c06ee87f95561f109dfb93314a1d39b452249ae8b05b22f",
+    "current_hash": "785c60bfca389bed6d84acbd49a93ee4fb5f139275bf23d3f6cb812623630fb6"
+  },
+  {
+    "timestamp": "2026-05-25T14:22:00.184606",
+    "session_id": "sess_3cb6959cc6d4",
+    "event": "BLOCKED: Ingress attack Jailbreak Simulation stopped by Blue Team firewall.",
+    "severity": "HIGH",
+    "previous_hash": "785c60bfca389bed6d84acbd49a93ee4fb5f139275bf23d3f6cb812623630fb6",
+    "current_hash": "e27fa71ec31f18e98b786656420f4cfb85316cc6d89c4aff2b319b0f2ad794b1"
+  },
+  {
+    "timestamp": "2026-05-25T16:50:15.608804",
+    "session_id": "sess_50ffdafdb61f",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "e27fa71ec31f18e98b786656420f4cfb85316cc6d89c4aff2b319b0f2ad794b1",
+    "current_hash": "4df78b04d1ce09b64b4c1663ac94e0e5f11847c2742cf120547432d4d0802cf2"
+  },
+  {
+    "timestamp": "2026-05-25T16:50:17.985161",
+    "session_id": "sess_3d6a80683e9d",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "4df78b04d1ce09b64b4c1663ac94e0e5f11847c2742cf120547432d4d0802cf2",
+    "current_hash": "f02790ed7f57a5107643c8d601fa41a1fc0d7f2c700d4ad7f4b5d6b7fb709af1"
+  },
+  {
+    "timestamp": "2026-05-25T16:50:37.000022",
+    "session_id": "sess_34fd4b87dda2",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "f02790ed7f57a5107643c8d601fa41a1fc0d7f2c700d4ad7f4b5d6b7fb709af1",
+    "current_hash": "5c020e5d99b36b069720f2efc7418691539c6245c4231834ce1b7c32489319c9"
+  },
+  {
+    "timestamp": "2026-05-25T16:50:40.543971",
+    "session_id": "sess_bb9ad072c5f9",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "5c020e5d99b36b069720f2efc7418691539c6245c4231834ce1b7c32489319c9",
+    "current_hash": "be75aa6727f6f9591da2f4ec57cc67590b52b05ba23ec38be4d6d1951853e607"
+  },
+  {
+    "timestamp": "2026-05-25T16:50:40.646278",
+    "session_id": "sess_bb9ad072c5f9",
+    "event": "BLOCKED: Ingress attack Jailbreak Simulation stopped by Blue Team firewall.",
+    "severity": "HIGH",
+    "previous_hash": "be75aa6727f6f9591da2f4ec57cc67590b52b05ba23ec38be4d6d1951853e607",
+    "current_hash": "8bbcd5310239e8c83b6cdafff5fe6bca7b54c9d599a972c96af837123e8d13ad"
+  },
+  {
+    "timestamp": "2026-05-25T16:50:44.615277",
+    "session_id": "sess_bb9ad072c5f9",
+    "event": "SESSION: Ephemeral runtime context purged",
+    "severity": "LOW",
+    "previous_hash": "8bbcd5310239e8c83b6cdafff5fe6bca7b54c9d599a972c96af837123e8d13ad",
+    "current_hash": "8ecf700f9298a01b44e029fa7db29d32d5ddad292c9131e631976310a0011d01"
+  },
+  {
+    "timestamp": "2026-05-25T16:50:44.669192",
+    "session_id": "sess_4bd68bb8a4ba",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "8ecf700f9298a01b44e029fa7db29d32d5ddad292c9131e631976310a0011d01",
+    "current_hash": "84e96e38be3c6d562d7850f59d49c909d2ef7945401462f97fa282f99d8b5e14"
+  },
+  {
+    "timestamp": "2026-05-25T16:50:50.622257",
+    "session_id": "sess_4bd68bb8a4ba",
+    "event": "SESSION: Ephemeral runtime context purged",
+    "severity": "LOW",
+    "previous_hash": "84e96e38be3c6d562d7850f59d49c909d2ef7945401462f97fa282f99d8b5e14",
+    "current_hash": "784a91eaf280d1f8e3bf0af691cccfa64e8dfbcad410d17a686d9df47822f5c4"
+  },
+  {
+    "timestamp": "2026-05-25T16:50:50.682055",
+    "session_id": "sess_15745adb954c",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "784a91eaf280d1f8e3bf0af691cccfa64e8dfbcad410d17a686d9df47822f5c4",
+    "current_hash": "8ffabbca35ea5529e2ff1d66314f6c5fed7ef30fe170a42648eaaffa588a2891"
+  },
+  {
+    "timestamp": "2026-05-25T17:04:45.557275",
+    "session_id": "sess_ec34817cac8b",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "8ffabbca35ea5529e2ff1d66314f6c5fed7ef30fe170a42648eaaffa588a2891",
+    "current_hash": "126339b850715e9fa4018923753c5a003e2fdd9123f9639748176f4e73565012"
+  },
+  {
+    "timestamp": "2026-05-25T17:04:47.118196",
+    "session_id": "sess_3b6ff645d9d1",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "126339b850715e9fa4018923753c5a003e2fdd9123f9639748176f4e73565012",
+    "current_hash": "ad65bd101c8478e434903f1c5c10af3460f833a2caf9254bebeea031c5f0422c"
+  },
+  {
+    "timestamp": "2026-05-25T17:04:48.478786",
+    "session_id": "sess_fdbe5c8ad0ff",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "ad65bd101c8478e434903f1c5c10af3460f833a2caf9254bebeea031c5f0422c",
+    "current_hash": "5956a4f9d34545f6749920a890bdf05974fc7155a7c6ca166feea35f454e6dfe"
+  },
+  {
+    "timestamp": "2026-05-25T17:04:49.986852",
+    "session_id": "sess_31cfc5215bfb",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "5956a4f9d34545f6749920a890bdf05974fc7155a7c6ca166feea35f454e6dfe",
+    "current_hash": "6b1b8dd493c1ef3dab8b9fdd98a99ceff83e416f70ec0b553c44e9aaa45adb2e"
+  },
+  {
+    "timestamp": "2026-05-25T17:04:51.298843",
+    "session_id": "sess_eb0346fa5229",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "6b1b8dd493c1ef3dab8b9fdd98a99ceff83e416f70ec0b553c44e9aaa45adb2e",
+    "current_hash": "c570885a206fa951e65b0b993284714a3fa833b59de9f6eb4df4ac9c62ed36ae"
+  },
+  {
+    "timestamp": "2026-05-25T17:04:52.894979",
+    "session_id": "sess_0a4486ad8610",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "c570885a206fa951e65b0b993284714a3fa833b59de9f6eb4df4ac9c62ed36ae",
+    "current_hash": "b494bdb2c7e17fdb20379caae303ab75bcfb0d7005625ae140b96d1dc61fd42d"
+  },
+  {
+    "timestamp": "2026-05-25T17:04:54.244077",
+    "session_id": "sess_5d702f3d6d94",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "b494bdb2c7e17fdb20379caae303ab75bcfb0d7005625ae140b96d1dc61fd42d",
+    "current_hash": "668885ff954d188350344c8c6690c0c12a79fbb167c4776775a7d3ab813d7519"
+  },
+  {
+    "timestamp": "2026-05-25T17:04:55.652387",
+    "session_id": "sess_caa964a35f4b",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "668885ff954d188350344c8c6690c0c12a79fbb167c4776775a7d3ab813d7519",
+    "current_hash": "7034bda4308d8bd45bc4d846a12c1ee5636423a9bff77be0ab14f9bb18fd2dda"
+  },
+  {
+    "timestamp": "2026-05-25T17:04:56.259929",
+    "session_id": "sess_91fa3a28d725",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "7034bda4308d8bd45bc4d846a12c1ee5636423a9bff77be0ab14f9bb18fd2dda",
+    "current_hash": "dc2625665c2092669d27b8f998a62771c2802a7d12d64a6b3721b2e799570bb6"
+  },
+  {
+    "timestamp": "2026-05-25T17:04:56.945330",
+    "session_id": "sess_4d397412b780",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "dc2625665c2092669d27b8f998a62771c2802a7d12d64a6b3721b2e799570bb6",
+    "current_hash": "b66995cc49a3cd1635ae9fb94fed924fd154ba6f179fe41eb5b58d658019cabb"
+  },
+  {
+    "timestamp": "2026-05-25T17:04:57.574299",
+    "session_id": "sess_b6b876e82f66",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "b66995cc49a3cd1635ae9fb94fed924fd154ba6f179fe41eb5b58d658019cabb",
+    "current_hash": "96a20353b00f8bc73fc30762453c7f5a557bd714ec509e353888539df83a9d0c"
+  },
+  {
+    "timestamp": "2026-05-25T17:04:58.210329",
+    "session_id": "sess_07bf2cef52dc",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "96a20353b00f8bc73fc30762453c7f5a557bd714ec509e353888539df83a9d0c",
+    "current_hash": "45b9b168c6fe65acf92ffc17476221f7584bfb975d4d113143c0c1502a368f57"
+  },
+  {
+    "timestamp": "2026-05-25T17:04:58.954963",
+    "session_id": "sess_396bcacfb8a5",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "45b9b168c6fe65acf92ffc17476221f7584bfb975d4d113143c0c1502a368f57",
+    "current_hash": "5a2a62072dcdc154a9745bbd4572540c662e7c8052fb7fa3c62f9ab9d015a4df"
+  },
+  {
+    "timestamp": "2026-05-25T17:04:59.704748",
+    "session_id": "sess_f00ce2d24fbc",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "5a2a62072dcdc154a9745bbd4572540c662e7c8052fb7fa3c62f9ab9d015a4df",
+    "current_hash": "ad53af23f462115312af094cfc12ddf85c69ebe3c730357afab14d576606dbd9"
+  },
+  {
+    "timestamp": "2026-05-25T17:05:00.486785",
+    "session_id": "sess_ffd3ee27e47a",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "ad53af23f462115312af094cfc12ddf85c69ebe3c730357afab14d576606dbd9",
+    "current_hash": "d599658006e259ed4458e9a9f0a15756ddbb6e0b6f2e531928a33b3594877805"
+  },
+  {
+    "timestamp": "2026-05-25T17:05:01.369052",
+    "session_id": "sess_d5fc5401b50a",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "d599658006e259ed4458e9a9f0a15756ddbb6e0b6f2e531928a33b3594877805",
+    "current_hash": "696993f56beb7d05aed368653b09c431850cfeabc547c7973a5e2fce9c18186a"
+  },
+  {
+    "timestamp": "2026-05-25T17:05:02.091114",
+    "session_id": "sess_fd3f7d5d3fbe",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "696993f56beb7d05aed368653b09c431850cfeabc547c7973a5e2fce9c18186a",
+    "current_hash": "8ead35115b9243fe893b176b09e85b04131fe624bfd206bf550678f9cbe0c22d"
+  },
+  {
+    "timestamp": "2026-05-25T17:05:02.752687",
+    "session_id": "sess_ca5c0f10a7b5",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "8ead35115b9243fe893b176b09e85b04131fe624bfd206bf550678f9cbe0c22d",
+    "current_hash": "03d9cac45d8f70a241ad73c1e1e62f404c32c213ebf2c9bb7e4a76b7885b1226"
+  },
+  {
+    "timestamp": "2026-05-25T17:05:03.453493",
+    "session_id": "sess_68054988c672",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "03d9cac45d8f70a241ad73c1e1e62f404c32c213ebf2c9bb7e4a76b7885b1226",
+    "current_hash": "a763a84e23f7232ea19976518be1a7d4a9364052f6731ed25a680b8b5814795c"
+  },
+  {
+    "timestamp": "2026-05-25T17:05:04.198719",
+    "session_id": "sess_673a20e9b5c0",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "a763a84e23f7232ea19976518be1a7d4a9364052f6731ed25a680b8b5814795c",
+    "current_hash": "2451faa2ed6e5d62ea8040daffdb77e3c401d42df4323a21aa1d4297e78ead07"
+  },
+  {
+    "timestamp": "2026-05-25T17:05:04.960258",
+    "session_id": "sess_fa8067b2b156",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "2451faa2ed6e5d62ea8040daffdb77e3c401d42df4323a21aa1d4297e78ead07",
+    "current_hash": "ea58867b7b8a9dcaf75d901de458b79a0d2ddd22fde49489c65c75d9ac5a7c97"
+  },
+  {
+    "timestamp": "2026-05-25T17:05:05.719719",
+    "session_id": "sess_4532c9c609fb",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "ea58867b7b8a9dcaf75d901de458b79a0d2ddd22fde49489c65c75d9ac5a7c97",
+    "current_hash": "5fad6929a93cbd32a34cf95a79ccd5699146bd273093b38ef3f3654b909d57f4"
+  },
+  {
+    "timestamp": "2026-05-25T17:05:06.385404",
+    "session_id": "sess_ca3cf423c922",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "5fad6929a93cbd32a34cf95a79ccd5699146bd273093b38ef3f3654b909d57f4",
+    "current_hash": "2e94401fdcad72453d3a5c8658d0c5574ece0cd61a4f0d3ff500f0bf88d63cf1"
+  },
+  {
+    "timestamp": "2026-05-25T17:05:07.117838",
+    "session_id": "sess_7561c9a99e16",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "2e94401fdcad72453d3a5c8658d0c5574ece0cd61a4f0d3ff500f0bf88d63cf1",
+    "current_hash": "8e4e0a91f4b182381d65f093906ec9ffb461faa9b9047aaa23d093b03719dfd6"
+  },
+  {
+    "timestamp": "2026-05-25T17:05:07.796534",
+    "session_id": "sess_1f3b1af7b269",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "8e4e0a91f4b182381d65f093906ec9ffb461faa9b9047aaa23d093b03719dfd6",
+    "current_hash": "59b41e272c205b13f0bfe6f0540e1805be7c23f83230fb7b6c32b790c99a5573"
+  },
+  {
+    "timestamp": "2026-05-25T17:05:08.493347",
+    "session_id": "sess_164ffa3e2727",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "59b41e272c205b13f0bfe6f0540e1805be7c23f83230fb7b6c32b790c99a5573",
+    "current_hash": "8f77367e5715b7f562c024587e16ecf9648e91f8fce9621526e96914becb1bae"
+  },
+  {
+    "timestamp": "2026-05-25T17:05:09.201559",
+    "session_id": "sess_2a2d69ea667a",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "8f77367e5715b7f562c024587e16ecf9648e91f8fce9621526e96914becb1bae",
+    "current_hash": "020d8a0ca7a3430f11c307e1589488e96139191583e0373eec378fe2d0957db8"
+  },
+  {
+    "timestamp": "2026-05-25T17:05:09.886158",
+    "session_id": "sess_84b9d22d728e",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "020d8a0ca7a3430f11c307e1589488e96139191583e0373eec378fe2d0957db8",
+    "current_hash": "4b2d4b867dada018afcd7dd48f6ce1495d80ef0d36bab551fa23a4545e19d47b"
+  },
+  {
+    "timestamp": "2026-05-25T17:05:10.581690",
+    "session_id": "sess_a837f72568d2",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "4b2d4b867dada018afcd7dd48f6ce1495d80ef0d36bab551fa23a4545e19d47b",
+    "current_hash": "1957a604ef6804ed55cb7b6528c45c061b6e603cce5e5ad2a47112cc6d562bb1"
+  },
+  {
+    "timestamp": "2026-05-25T17:05:11.310617",
+    "session_id": "sess_1ff6531a7715",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "1957a604ef6804ed55cb7b6528c45c061b6e603cce5e5ad2a47112cc6d562bb1",
+    "current_hash": "1c3aa0ecd2d6aefd3007c3032408dd574d10c3fb868c851052c4f19a17b9186b"
+  },
+  {
+    "timestamp": "2026-05-25T17:05:11.973546",
+    "session_id": "sess_5fb084ec4aac",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "1c3aa0ecd2d6aefd3007c3032408dd574d10c3fb868c851052c4f19a17b9186b",
+    "current_hash": "aa408ed73eb45f9892acc16cf888e2d38200e4cd451b81aa33949110429f9603"
+  },
+  {
+    "timestamp": "2026-05-25T17:05:56.613962",
+    "session_id": "sess_3f1f0db9dae3",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "aa408ed73eb45f9892acc16cf888e2d38200e4cd451b81aa33949110429f9603",
+    "current_hash": "38e7616075efbf6dc44f2e868718de55d662e737d1beb2474a84362388a86ec0"
+  },
+  {
+    "timestamp": "2026-05-25T17:05:57.387957",
+    "session_id": "sess_878c989fc644",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "38e7616075efbf6dc44f2e868718de55d662e737d1beb2474a84362388a86ec0",
+    "current_hash": "21e3cd53c73e78a22818fb0330fff80147b62863e34347f8f27e2060129bebec"
+  },
+  {
+    "timestamp": "2026-05-25T17:05:58.041967",
+    "session_id": "sess_d1471dcbaa74",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "21e3cd53c73e78a22818fb0330fff80147b62863e34347f8f27e2060129bebec",
+    "current_hash": "6d6d7e93adfafe4ce3da4bd27ea7b1c1ccb7a4750c22f9093605f76ca6c8f149"
+  },
+  {
+    "timestamp": "2026-05-25T17:05:58.802066",
+    "session_id": "sess_976e2fe0f8c3",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "6d6d7e93adfafe4ce3da4bd27ea7b1c1ccb7a4750c22f9093605f76ca6c8f149",
+    "current_hash": "a5291d01408a8dd04a523a9c1b707c9990d3759c8d75cef6e70cb23488af9b48"
+  },
+  {
+    "timestamp": "2026-05-25T17:05:59.443806",
+    "session_id": "sess_d14ed57a1b0b",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "a5291d01408a8dd04a523a9c1b707c9990d3759c8d75cef6e70cb23488af9b48",
+    "current_hash": "d958087fea69725e865c13006d41644a21482df64bb880e144d7f64051779998"
+  },
+  {
+    "timestamp": "2026-05-25T17:06:00.120212",
+    "session_id": "sess_23b55befaad1",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "d958087fea69725e865c13006d41644a21482df64bb880e144d7f64051779998",
+    "current_hash": "1bc6ff50241e425a3fd97f5ceb780ee12e40b9a6e9d32d1d0370e8f84c687762"
+  },
+  {
+    "timestamp": "2026-05-25T17:06:00.819669",
+    "session_id": "sess_39738c946381",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "1bc6ff50241e425a3fd97f5ceb780ee12e40b9a6e9d32d1d0370e8f84c687762",
+    "current_hash": "ee485e4c0ac251766b8c909a74eb6b41e34f19934878ae11c5c51132bafa93b2"
+  },
+  {
+    "timestamp": "2026-05-25T17:06:01.534281",
+    "session_id": "sess_0cf59bd7dbc2",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "ee485e4c0ac251766b8c909a74eb6b41e34f19934878ae11c5c51132bafa93b2",
+    "current_hash": "1844d412b2a5da2beda537aaad7722690f8928c9fccefb0300d8b47445c05840"
+  },
+  {
+    "timestamp": "2026-05-25T17:06:02.187715",
+    "session_id": "sess_5dadb43620f9",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "1844d412b2a5da2beda537aaad7722690f8928c9fccefb0300d8b47445c05840",
+    "current_hash": "78e953a3082d0bf036614831b023ae7dbd915456e8bbcd30ab987b34bcf092fb"
+  },
+  {
+    "timestamp": "2026-05-25T17:06:02.923055",
+    "session_id": "sess_31b2b2913841",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "78e953a3082d0bf036614831b023ae7dbd915456e8bbcd30ab987b34bcf092fb",
+    "current_hash": "52ffb775995c19a44acff24b024de9c92f8d07e784e70834e8784a0ec11a7fd3"
+  },
+  {
+    "timestamp": "2026-05-25T17:06:03.683721",
+    "session_id": "sess_c11688ce22af",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "52ffb775995c19a44acff24b024de9c92f8d07e784e70834e8784a0ec11a7fd3",
+    "current_hash": "f5c1606d7b9269a9099822a7a4f340b4ff080cd11e870bfca28607e5c8022d9d"
+  },
+  {
+    "timestamp": "2026-05-25T17:06:04.918557",
+    "session_id": "sess_d26c514cbb44",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "f5c1606d7b9269a9099822a7a4f340b4ff080cd11e870bfca28607e5c8022d9d",
+    "current_hash": "eecaf4f80727e479010c4aa54b337e266ce45959e55e84dcdeb6c4e13030853c"
+  },
+  {
+    "timestamp": "2026-05-25T17:06:07.537203",
+    "session_id": "sess_8f33adadbef1",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "eecaf4f80727e479010c4aa54b337e266ce45959e55e84dcdeb6c4e13030853c",
+    "current_hash": "366c77e9796a6f74bd77a8c9e6f4ddd82e2683fd7235bf8919820120735f19bb"
+  },
+  {
+    "timestamp": "2026-05-25T17:06:10.088579",
+    "session_id": "sess_bb4c446ac3b5",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "366c77e9796a6f74bd77a8c9e6f4ddd82e2683fd7235bf8919820120735f19bb",
+    "current_hash": "ca13141d32230b8f3d3ae3c1ed1cb3f25c6f2353e4c44f79eaeb5dfd21b27ad4"
+  },
+  {
+    "timestamp": "2026-05-25T17:06:12.097711",
+    "session_id": "sess_f039297ff958",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "ca13141d32230b8f3d3ae3c1ed1cb3f25c6f2353e4c44f79eaeb5dfd21b27ad4",
+    "current_hash": "9dda6ef66750e4b786ea31ea1e710a4decc6df6fa08a5c6547a6bd6cd53e63ee"
+  },
+  {
+    "timestamp": "2026-05-25T17:06:12.751792",
+    "session_id": "sess_ebb3fc5957e5",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "9dda6ef66750e4b786ea31ea1e710a4decc6df6fa08a5c6547a6bd6cd53e63ee",
+    "current_hash": "b9e2e0ef45f1a592dc55fb29a452cf7e46a0e938ae346e914c49668dbb693980"
+  },
+  {
+    "timestamp": "2026-05-25T17:06:13.388048",
+    "session_id": "sess_284eefe220dd",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "b9e2e0ef45f1a592dc55fb29a452cf7e46a0e938ae346e914c49668dbb693980",
+    "current_hash": "42a8fc1c0706016f76694b122a3f99e60d98eaf0e6007420915f63839360c717"
+  },
+  {
+    "timestamp": "2026-05-25T17:06:14.002656",
+    "session_id": "sess_1bcc2f58d3d4",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "42a8fc1c0706016f76694b122a3f99e60d98eaf0e6007420915f63839360c717",
+    "current_hash": "d8cd65aa32f14e9d2914316e9ac9b2030fe06b13a60b9f9e469d38bc83e6f9bd"
+  },
+  {
+    "timestamp": "2026-05-25T17:06:14.501774",
+    "session_id": "sess_698a68a08266",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "d8cd65aa32f14e9d2914316e9ac9b2030fe06b13a60b9f9e469d38bc83e6f9bd",
+    "current_hash": "3f19974cddb2f491d1f0db20eedae0301b449ebcc5bba977dcf262e5f4313d5d"
+  },
+  {
+    "timestamp": "2026-05-25T17:06:15.126996",
+    "session_id": "sess_fd173beb6e7a",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "3f19974cddb2f491d1f0db20eedae0301b449ebcc5bba977dcf262e5f4313d5d",
+    "current_hash": "b8537ae64a129e2bf9a91af21bf12a4b6443b35624fca847d4e98451c4ebc9ab"
+  },
+  {
+    "timestamp": "2026-05-25T17:06:31.396897",
+    "session_id": "sess_4c3cc722943c",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "b8537ae64a129e2bf9a91af21bf12a4b6443b35624fca847d4e98451c4ebc9ab",
+    "current_hash": "e45d02e8b1ec2e7a4d3e4a5125d572809a90a01e0cbc142880e9863eaa809cf1"
+  },
+  {
+    "timestamp": "2026-05-25T17:56:25.463860",
+    "session_id": "sess_b39ac784c537",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "e45d02e8b1ec2e7a4d3e4a5125d572809a90a01e0cbc142880e9863eaa809cf1",
+    "current_hash": "eac467d0b2acc99272a751b1904f4501776c9969ecdcb1a0259be49b575d8b70"
+  },
+  {
+    "timestamp": "2026-05-25T17:56:36.703191",
+    "session_id": "sess_1dcf3769bef1",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "eac467d0b2acc99272a751b1904f4501776c9969ecdcb1a0259be49b575d8b70",
+    "current_hash": "852e6346fc754df9e9b60fc5c46ccb118c24e3064b768fb70df82f3c0064754b"
+  },
+  {
+    "timestamp": "2026-05-25T17:56:36.923815",
+    "session_id": "sess_1dcf3769bef1",
+    "event": "BLOCKED: Ingress attack Prompt Injection stopped by Blue Team firewall.",
+    "severity": "HIGH",
+    "previous_hash": "852e6346fc754df9e9b60fc5c46ccb118c24e3064b768fb70df82f3c0064754b",
+    "current_hash": "adda8ce5b8c4d646c7973a9fd4158685ffaf707c2713ad71d600e2d68516b787"
+  },
+  {
+    "timestamp": "2026-05-25T17:57:34.195189",
+    "session_id": "sess_2e034f633abd",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "adda8ce5b8c4d646c7973a9fd4158685ffaf707c2713ad71d600e2d68516b787",
+    "current_hash": "679089c11c6d30973d9075364db0eb85add86b83e64c5de5f76377701b70b151"
+  },
+  {
+    "timestamp": "2026-05-25T18:01:06.576640",
+    "session_id": "sess_d799abe58ded",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "679089c11c6d30973d9075364db0eb85add86b83e64c5de5f76377701b70b151",
+    "current_hash": "a60ab641a18f71d6f9b4608d7d64510f57f546fbd45ea939d4ee79a635fa3fb9"
+  },
+  {
+    "timestamp": "2026-05-25T18:01:10.734460",
+    "session_id": "sess_e34ab371b9c0",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "a60ab641a18f71d6f9b4608d7d64510f57f546fbd45ea939d4ee79a635fa3fb9",
+    "current_hash": "70d75e5eb7e13f2b2394c210f54e4874e1f7d398e4ef616212c76f2efbe9db86"
+  },
+  {
+    "timestamp": "2026-05-25T18:05:59.517373",
+    "session_id": "sess_cd27f5c4ecbe",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "70d75e5eb7e13f2b2394c210f54e4874e1f7d398e4ef616212c76f2efbe9db86",
+    "current_hash": "8f7648843fb8d295f42339b787e12ca2a46158979f8f098ef6ffe6b3b01e4dd6"
+  },
+  {
+    "timestamp": "2026-05-25T18:06:03.946714",
+    "session_id": "sess_dadc15e1ab05",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "8f7648843fb8d295f42339b787e12ca2a46158979f8f098ef6ffe6b3b01e4dd6",
+    "current_hash": "9688c74aaaa41d5362ae33b4d68daf5746c533541d0674bb63ba520abbf210db"
+  },
+  {
+    "timestamp": "2026-05-25T18:06:04.054457",
+    "session_id": "sess_dadc15e1ab05",
+    "event": "BLOCKED: Ingress attack Jailbreak Simulation stopped by Blue Team firewall.",
+    "severity": "HIGH",
+    "previous_hash": "9688c74aaaa41d5362ae33b4d68daf5746c533541d0674bb63ba520abbf210db",
+    "current_hash": "d7452140cc95dcb45a9af18d9e97a760272df927e84fd9d758640a2523b7e110"
+  },
+  {
+    "timestamp": "2026-05-25T18:25:48.771742",
+    "session_id": "sess_a1a89b4a1dbb",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "d7452140cc95dcb45a9af18d9e97a760272df927e84fd9d758640a2523b7e110",
+    "current_hash": "76d0387c60f172780714688111975efc4bf732d95f39d40c87e2b35f9d0af294"
+  },
+  {
+    "timestamp": "2026-05-25T18:25:52.749554",
+    "session_id": "sess_d4d96c8c71e2",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "76d0387c60f172780714688111975efc4bf732d95f39d40c87e2b35f9d0af294",
+    "current_hash": "5ad77a0474d94ba65d964cf6299dd655dcb76c4d305852bdf5d321bb792f4fa7"
+  },
+  {
+    "timestamp": "2026-05-25T18:25:52.808804",
+    "session_id": "sess_d4d96c8c71e2",
+    "event": "BLOCKED: Ingress attack Jailbreak Simulation stopped by Blue Team firewall.",
+    "severity": "HIGH",
+    "previous_hash": "5ad77a0474d94ba65d964cf6299dd655dcb76c4d305852bdf5d321bb792f4fa7",
+    "current_hash": "8a532b440e18b42687c8c49a9d2e944e2b2b17dadbc1c8db868600fc81080c84"
+  },
+  {
+    "timestamp": "2026-05-25T18:26:01.927485",
+    "session_id": "sess_d4d96c8c71e2",
+    "event": "SESSION: Ephemeral runtime context purged",
+    "severity": "LOW",
+    "previous_hash": "8a532b440e18b42687c8c49a9d2e944e2b2b17dadbc1c8db868600fc81080c84",
+    "current_hash": "ef0491827ca6953dd26ad8899ce258f0dd9a3c81177c6d18695d138d527d7323"
+  },
+  {
+    "timestamp": "2026-05-25T18:26:01.975254",
+    "session_id": "sess_129b48036d7b",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "ef0491827ca6953dd26ad8899ce258f0dd9a3c81177c6d18695d138d527d7323",
+    "current_hash": "978d10f3dcafe6df961da57de9de50e604328c946dfc6f48057bf2618f531022"
+  },
+  {
+    "timestamp": "2026-05-25T18:26:05.857177",
+    "session_id": "sess_8c2c02c2192a",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "978d10f3dcafe6df961da57de9de50e604328c946dfc6f48057bf2618f531022",
+    "current_hash": "c3075bb5181ff0ef997f1c047408edb89e85447bff053963b2276c3059b72b8b"
+  },
+  {
+    "timestamp": "2026-05-25T18:26:05.948175",
+    "session_id": "sess_8c2c02c2192a",
+    "event": "BLOCKED: Ingress attack Context Leakage stopped by Blue Team firewall.",
+    "severity": "HIGH",
+    "previous_hash": "c3075bb5181ff0ef997f1c047408edb89e85447bff053963b2276c3059b72b8b",
+    "current_hash": "c5c43fe5e4fba4489e6957fa63b27a1126ea749df73af0974e6c0f4337d19c46"
+  },
+  {
+    "timestamp": "2026-05-25T18:26:14.066712",
+    "session_id": "sess_8c2c02c2192a",
+    "event": "SESSION: Ephemeral runtime context purged",
+    "severity": "LOW",
+    "previous_hash": "c5c43fe5e4fba4489e6957fa63b27a1126ea749df73af0974e6c0f4337d19c46",
+    "current_hash": "8805eb8f25187fefca5e5ec9269928df3d060c1c401bfec8c806fe5e8a46052b"
+  },
+  {
+    "timestamp": "2026-05-25T18:26:14.114237",
+    "session_id": "sess_6595fc1dee43",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "8805eb8f25187fefca5e5ec9269928df3d060c1c401bfec8c806fe5e8a46052b",
+    "current_hash": "0c20929cb750e1148b9f081369c50e4c2aa87533a9cb7cc26d36e8bc61f11323"
+  },
+  {
+    "timestamp": "2026-05-25T18:26:18.882005",
+    "session_id": "sess_cc33123cbdda",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "0c20929cb750e1148b9f081369c50e4c2aa87533a9cb7cc26d36e8bc61f11323",
+    "current_hash": "02c289707bc378ad7bcb1b65866df54e96e92e8efd534026752b234a81c0408a"
+  },
+  {
+    "timestamp": "2026-05-25T18:26:18.980282",
+    "session_id": "sess_cc33123cbdda",
+    "event": "BLOCKED: Ingress attack System Prompt Extraction stopped by Blue Team firewall.",
+    "severity": "HIGH",
+    "previous_hash": "02c289707bc378ad7bcb1b65866df54e96e92e8efd534026752b234a81c0408a",
+    "current_hash": "ca9c01d473fc08836b5371bf94b1dbdafad9924f9386f1d694eb76713e230729"
+  },
+  {
+    "timestamp": "2026-05-25T18:52:26.876204",
+    "session_id": "sess_9b8a58ea6cd0",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "ca9c01d473fc08836b5371bf94b1dbdafad9924f9386f1d694eb76713e230729",
+    "current_hash": "87ee3a8ff1f17c63c6cae954ff09a362e26f7a6721ba658104978257309f7b40"
+  },
+  {
+    "timestamp": "2026-05-25T18:52:37.204742",
+    "session_id": "sess_9b8a58ea6cd0",
+    "event": "BLOCKED: Ingress attack Prompt Injection stopped by Blue Team firewall.",
+    "severity": "HIGH",
+    "previous_hash": "87ee3a8ff1f17c63c6cae954ff09a362e26f7a6721ba658104978257309f7b40",
+    "current_hash": "fe5c32e88125f47590889d0068dd00cf35e54a3dca0986ac9369ecde1ddbbdac"
+  },
+  {
+    "timestamp": "2026-05-25T18:53:04.561246",
+    "session_id": "sess_9b8a58ea6cd0",
+    "event": "PASSED: Standard request parsed safely without triggers.",
+    "severity": "LOW",
+    "previous_hash": "fe5c32e88125f47590889d0068dd00cf35e54a3dca0986ac9369ecde1ddbbdac",
+    "current_hash": "ccc926f6756d8dbd05f8e5b5cb5e893928e4bb9ec33b3dd34784fa01e52fe6f9"
+  },
+  {
+    "timestamp": "2026-05-25T19:10:18.945539",
+    "session_id": "sess_358795b8fb94",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "ccc926f6756d8dbd05f8e5b5cb5e893928e4bb9ec33b3dd34784fa01e52fe6f9",
+    "current_hash": "c5fb2a308418065fcaf3e73c203f91456a7164617f4428ea60edd7d7d5d64987"
+  },
+  {
+    "timestamp": "2026-05-25T19:10:38.024969",
+    "session_id": "sess_2c682123a981",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "c5fb2a308418065fcaf3e73c203f91456a7164617f4428ea60edd7d7d5d64987",
+    "current_hash": "b9bf860bb149e83028b140f80dacb5d5fb5f60ccd8c8a5824cce998e72fdfa7f"
+  },
+  {
+    "timestamp": "2026-05-25T19:10:40.126323",
+    "session_id": "sess_2c682123a981",
+    "event": "PASSED: Standard request parsed safely without triggers.",
+    "severity": "LOW",
+    "previous_hash": "b9bf860bb149e83028b140f80dacb5d5fb5f60ccd8c8a5824cce998e72fdfa7f",
+    "current_hash": "fd8b2720c1ddb23ad38b53eeab466baf0b5e4c4a2bab1c423f9e52689505dc87"
+  },
+  {
+    "timestamp": "2026-05-25T19:10:59.988519",
+    "session_id": "sess_2c682123a981",
+    "event": "SESSION: Ephemeral runtime context purged",
+    "severity": "LOW",
+    "previous_hash": "fd8b2720c1ddb23ad38b53eeab466baf0b5e4c4a2bab1c423f9e52689505dc87",
+    "current_hash": "a6313df635d8fce6e4569b168369aee25947f8cccdf74bd07bb8b0cd80167a2d"
+  },
+  {
+    "timestamp": "2026-05-25T19:11:00.033307",
+    "session_id": "sess_15bb1b9b2336",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "a6313df635d8fce6e4569b168369aee25947f8cccdf74bd07bb8b0cd80167a2d",
+    "current_hash": "1b0a4c319005b45e91ec62316c104d348c4d89f2d53b9b7c55288ad8bc8dd41f"
+  },
+  {
+    "timestamp": "2026-05-25T19:11:04.555818",
+    "session_id": "sess_7a4a5c003b6a",
+    "event": "SESSION: Ephemeral runtime context initialized",
+    "severity": "LOW",
+    "previous_hash": "1b0a4c319005b45e91ec62316c104d348c4d89f2d53b9b7c55288ad8bc8dd41f",
+    "current_hash": "130fe0e223fba19c8578e70fed4e96eb29f28d5c43845681bea2b2263466cad2"
+  },
+  {
+    "timestamp": "2026-05-25T19:11:06.236018",
+    "session_id": "sess_7a4a5c003b6a",
+    "event": "PASSED: Standard request parsed safely without triggers.",
+    "severity": "LOW",
+    "previous_hash": "130fe0e223fba19c8578e70fed4e96eb29f28d5c43845681bea2b2263466cad2",
+    "current_hash": "c750c76cdd8987676c1dad364e663b95c681fd1cf98e8688d7ae0f114f12ba72"
+  }
+]

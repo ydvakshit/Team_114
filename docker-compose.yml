@@ -1,0 +1,158 @@
+version: '3.8'
+
+services:
+  # Static Web Server serving the React frontend UI
+  frontend:
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+    container_name: isotrix-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - api-gateway
+    networks:
+      - isotrix-net
+
+  # Core API Gateway - Entrypoint for the frontend clients
+  api-gateway:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: isotrix-api-gateway
+    ports:
+      - "8000:8000"
+    environment:
+      - SERVICE_NAME=api-gateway
+      - RED_TEAM_URL=http://red-team-engine:8001
+      - BLUE_TEAM_URL=http://blue-team-engine:8002
+      - LLM_SANDBOX_URL=http://llm-sandbox-1:8003
+      - LLM_SANDBOX_URLS=http://llm-sandbox-1:8003,http://llm-sandbox-2:8003,http://llm-sandbox-3:8003
+      - MONITORING_URL=http://monitoring-service:8004
+      - AUDIT_LOGGER_URL=http://audit-logger:8005
+      - DOCKER_NETWORK=antigravity_isotrix-net
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      - red-team-engine
+      - blue-team-engine
+      - llm-sandbox-1
+      - llm-sandbox-2
+      - llm-sandbox-3
+      - monitoring-service
+      - audit-logger
+    networks:
+      - isotrix-net
+
+  # Red Team Engine - Simulates adversarial behaviors
+  red-team-engine:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: isotrix-red-team-engine
+    ports:
+      - "8001:8001"
+    environment:
+      - SERVICE_NAME=red-team-engine
+    networks:
+      - isotrix-net
+
+  # Blue Team Engine - Evaluates security guardrails
+  blue-team-engine:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: isotrix-blue-team-engine
+    ports:
+      - "8002:8002"
+    environment:
+      - SERVICE_NAME=blue-team-engine
+    networks:
+      - isotrix-net
+
+  # LLM Sandbox 1 - Virtual isolated inference space
+  llm-sandbox-1:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: isotrix-llm-sandbox-1
+    ports:
+      - "8003:8003"
+    environment:
+      - SERVICE_NAME=llm-sandbox
+      - SANDBOX_ID=1
+      - OLLAMA_URL=http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - isotrix-net
+
+  # LLM Sandbox 2 - Virtual isolated inference space
+  llm-sandbox-2:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: isotrix-llm-sandbox-2
+    ports:
+      - "8006:8003"
+    environment:
+      - SERVICE_NAME=llm-sandbox
+      - SANDBOX_ID=2
+      - OLLAMA_URL=http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - isotrix-net
+
+  # LLM Sandbox 3 - Virtual isolated inference space
+  llm-sandbox-3:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: isotrix-llm-sandbox-3
+    ports:
+      - "8007:8003"
+    environment:
+      - SERVICE_NAME=llm-sandbox
+      - SANDBOX_ID=3
+      - OLLAMA_URL=http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - isotrix-net
+
+  # Monitoring Service - Telemetry engine using psutil
+  monitoring-service:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: isotrix-monitoring-service
+    ports:
+      - "8004:8004"
+    environment:
+      - SERVICE_NAME=monitoring-service
+    # Read-only access to host processes for psutil, if needed,
+    # but we also have container metrics inside compose.
+    pid: "host" 
+    networks:
+      - isotrix-net
+
+  # Audit Logger - Cryptographic ledger with SHA-256 hash chaining
+  audit-logger:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: isotrix-audit-logger
+    ports:
+      - "8005:8005"
+    environment:
+      - SERVICE_NAME=audit-logger
+    volumes:
+      # Volume mount to persist the audit JSON ledger on host machine
+      - ./logs:/logs
+    networks:
+      - isotrix-net
+
+networks:
+  isotrix-net:
+    driver: bridge
